@@ -1,0 +1,2630 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>English-learnn</title>
+
+
+
+<style>
+  /* ===== خلفية بنفسجي غامق مموج + وردي (خلفية فقط) ===== */
+:root{
+  --bg1:#0f0a1f;   /* بنفسجي غامق */
+  --bg2:#1a1333;   /* بنفسجي أغمق */
+  --waveV:#7c4dff; /* بنفسجي */
+  --waveP:#ff6ec7; /* وردي */
+}
+
+/* نخلي الصفحة تاخذ كل الارتفاع */
+html, body { height:100%; margin:0; }
+
+/* خلفية أساس */
+body{
+  background:
+    radial-gradient(55rem 55rem at -10% -20%, rgba(124,77,255,.22), transparent 40%),
+    radial-gradient(55rem 55rem at 115% 0%,    rgba(255,110,199,.18), transparent 45%),
+    linear-gradient(180deg, var(--bg1), var(--bg2));
+  /* ما نغيّر لا أزرار ولا جداول — فقط الخلفية */
+  color: inherit;
+}
+
+/* فقاعتين مموجتين ناعمة تتحرك بخلفية الصفحة */
+body::before,
+body::after{
+  content:"";
+  position:fixed;
+  width:78vmax; height:78vmax;
+  border-radius:50%;
+  filter: blur(60px);
+  opacity:.35;
+  z-index:-1;            /* خلف المحتوى */
+  pointer-events:none;   /* ما تأثر على الضغط */
+  animation: sosoFloat 28s linear infinite;
+}
+
+/* اليسار/أسفل – بنفسجي */
+body::before{
+  left:-26vmax; bottom:-20vmax;
+  background: radial-gradient(circle at 30% 30%, var(--waveV), transparent 42%);
+  animation-duration: 32s;
+}
+
+/* اليمين/أعلى – وردي */
+body::after{
+  right:-22vmax; top:-16vmax;
+  background: radial-gradient(circle at 70% 70%, var(--waveP), transparent 46%);
+}
+
+@keyframes sosoFloat{
+  0%   { transform: translate(0,0) rotate(0deg); }
+  50%  { transform: translate(4vmax,-3vmax) rotate(180deg); }
+  100% { transform: translate(0,0) rotate(360deg); }
+}
+
+/* ===== الشريط العلوي (العنوان + الأزرار) ===== */
+#topBar{
+  width:min(1270px,96%);
+  margin:18px auto 10px;
+  padding:14px 18px;
+  background:var(--card);
+  border:1px solid var(--stroke);
+  border-radius:16px;
+  box-shadow:0 12px 32px rgba(221, 39, 139, 0.79);
+  backdrop-filter:blur(10px);
+  
+  display:flex; 
+  justify-content:space-between;
+  align-items:center;
+}
+#topBar h1{
+  margin:0;
+  font-size:1.4rem;
+  background:linear-gradient(90deg,#fff,#c9c6ff 40%,#ffb6e6);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+#topBar .actions{
+  display:flex; gap:.6rem;
+}
+#topBar .actions button{
+  border:0;
+  background:var(--accent);
+  color:#5e4ce8;
+  padding:.65rem 1rem;
+  font-weight:700;
+  border-radius:12px;
+  cursor:pointer;
+  box-shadow:0 6px 18px #c97395c2;
+  transition:transform .12s ease,filter .2s ease;
+}
+#topBar .actions button:hover{transform:translateY(-1px);filter:brightness(1.05)}
+/* زر اختبار اليوم مميز */
+#topBar .actions .main{
+  background:linear-gradient(90deg,var(--wave1),var(--wave2));
+  color:#66c871;
+  font-size:1rem;
+  padding:.75rem 1.25rem;
+}
+
+
+/* ========== Soso Stats — Glass Capsule + Glow ========== */
+/* ألوانك الحالية */
+:root{
+  --wave1:#7c4dff;   /* بنفسجي */
+  --wave2:#ff6ec7;   /* وردي */
+  --ink:#f6f7fb;
+}
+
+/* الكارد الأساسي */
+#sosoStats{
+  position:relative;
+  width:min(1100px,96%);
+  margin:16px auto 18px;
+  padding:18px 20px;
+  border-radius:28px;
+  color:var(--ink);
+  background: rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.18);
+  box-shadow:
+    0 28px 60px rgba(0,0,0,.35),
+    0 0 0 1px rgba(255,255,255,.10) inset;
+  backdrop-filter: blur(12px);
+  overflow: hidden;
+  transform: translateY(10px);
+  opacity: .0;
+  transition: transform .6s ease, opacity .6s ease;
+}
+#sosoStats.soso-show{ transform:none; opacity:1 }
+
+/* حافة متوهّجة (Gradient Ring) */
+#sosoStats::before{
+  content:"";
+  position:absolute; inset:-2px;
+  border-radius:30px;
+  background: linear-gradient(90deg,var(--wave1),var(--wave2));
+  filter: blur(8px); opacity:.45;
+  z-index:-1;
+}
+#sosoStats::after{
+  content:"";
+  position:absolute; inset:0;
+  border-radius:28px;
+  background: radial-gradient(100% 60% at 50% 0%, rgba(255,255,255,.16), transparent 55%);
+  pointer-events:none;
+}
+
+/* عنوان صغير أنيق */
+#sosoStats h3{
+  margin:0 0 12px;
+  font-size:1.05rem; letter-spacing:.3px;
+  background: linear-gradient(90deg,#fff,#d9d2ff 45%,#7610ba);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+
+/* شريط التقدّم — كبسولة مع لمعان متحرّك */
+#sosoStats .soso-progress{
+  height:14px;
+  border-radius:999px; overflow:hidden;
+  background: rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.22);
+  position:relative;
+  box-shadow: inset 0 0 12px rgba(0,0,0,.25);
+}
+#sosoStats .soso-progress>div{
+  height:100%; width:0%;
+  background:
+    linear-gradient(90deg,var(--wave1),var(--wave2)),
+    linear-gradient(90deg, rgba(255,255,255,.3) 0 20%, transparent 20% 40%, rgba(255,255,255,.3) 40% 60%, transparent 60% 80%, rgba(255,255,255,.3) 80% 100%);
+  background-size: 100% 100%, 200% 100%;
+  background-position: 0 0, 0 0;
+  box-shadow: 0 0 28px rgba(124,77,255,.45);
+  animation: sosoStripes 2.2s linear infinite;
+}
+@keyframes sosoStripes{
+  to{ background-position: 0 0, -200% 0; }
+}
+
+/* الشيبس/البادجات */
+.badgeTiny{
+  display:inline-block;
+  padding:.28rem .6rem;
+  border-radius:999px;
+  background: rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.22);
+  color:#efeaff;
+  font-weight:600;
+}
+
+/* صف البيانات تحت الشريط */
+#sosoStats .meta{
+  display:flex; gap:.5rem; flex-wrap:wrap;
+  align-items:center; justify-content:space-between;
+  margin:10px 0 6px;
+}
+
+/* الجدول الصغير (آخر المحاولات) */
+#sosoHistory{
+  width:100%; border-collapse:separate; border-spacing:0; margin-top:.6rem;
+  border-radius:14px; overflow:hidden;
+}
+#sosoHistory thead th{
+  background: rgba(255,255,255,.16);
+  color:#fff; text-align:start; padding:.6rem .75rem;
+  border-bottom:1px solid rgba(255,255,255,.22);
+}
+#sosoHistory td{
+  padding:.55rem .75rem; border-bottom:1px solid rgba(255,255,255,.12);
+}
+#sosoHistory tbody tr:nth-child(even){ background: rgba(255,255,255,.06) }
+#sosoHistory tbody tr:hover{ background: rgba(255,110,199,.12) }
+
+/* نزّل بلوك الإحصائيات لتحت */
+#sosoStats{ 
+  margin-top: 69px !important;  /* كبرّي الرقم لو تبين أكثر */
+}
+
+/* أو نزّليه عن طريق زيادة المسافة بعد الشريط العلوي */
+#topBar{
+  margin-bottom: 59px !important;
+}
+
+
+/* ستايل شامل لكل الجداول */
+table {
+  width: min(1100px,96%);
+  margin: 16px auto 28px;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  color: #fff;
+  box-shadow: 0 15px 35px rgba(0,0,0,.35);
+  background: rgba(255,255,255,.05);
+  backdrop-filter: blur(10px);
+}
+
+/* الهيدر */
+table th {
+  position: sticky; top: 0;
+  background: linear-gradient(180deg, rgba(255,255,255,.25), rgba(255,255,255,.1));
+  font-weight: 800;
+  color: #fff;
+  padding: 12px 14px;
+  border-bottom: 1px solid rgba(255,255,255,.2);
+  text-align: center;
+}
+
+/* الصفوف */
+table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+  text-align: center;
+  font-size: 1rem;
+}
+table tr:nth-child(even){ background: rgba(255,255,255,.04) }
+table tr:hover{ background: rgba(255,110,199,.18); transition: .2s }
+
+/* الأعمدة الخاصة */
+table td:first-child { font-weight: bold; color: #ffe9f7 }   /* English */
+table td:nth-child(2) { color: #d9e6ff }                      /* Arabic */
+
+/* تشيك بوكس */
+table input[type="checkbox"] {
+  appearance: none;
+  width: 18px; height: 18px;
+  border: 2px solid #fff;
+  border-radius: 6px;
+  background: transparent;
+  cursor: pointer;
+  transition: .2s;
+}
+table input[type="checkbox"]:checked {
+  background: linear-gradient(135deg,#7c4dff,#ff6ec7);
+  border-color: transparent;
+}
+table input[type="checkbox"]:checked::after {
+  content: "✓";
+  color: #0f0a1f;
+  font-size: 0.8rem;
+  font-weight: 900;
+  position: relative;
+  top: -2px;
+}
+
+h2 {
+  text-align: center !important;  /* دايمًا بالوسط */
+  margin-left: auto !important;
+  margin-right: auto !important;
+  display: block;
+  font-size: 1.6rem;
+  font-weight: 900;
+  color: #ffb6f9;
+  margin-top: 25px;
+  margin-bottom: 15px;
+  letter-spacing: 1px;
+  text-shadow: 0 2px 6px rgba(0,0,0,.4);
+  padding: 6px 14px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(124,77,255,.3), rgba(255,110,199,.3));
+  backdrop-filter: blur(6px);
+}
+
+h2::after {
+  content: "";
+  display: block;
+  width: 60%;
+  height: 3px;
+  margin: 6px auto 0;
+  background: linear-gradient(90deg, transparent, #ff6ec7, transparent);
+  border-radius: 999px;
+}
+
+/* مودال عرض المحفوظ */
+#savedModal{
+  display:none; position:fixed; inset:0; z-index:2000;
+  background:rgba(0,0,0,.55); backdrop-filter:blur(8px);
+  align-items:center; justify-content:center;
+}
+#savedCard{
+  width:min(560px,92%); max-height:78vh; overflow:auto;
+  padding:18px 20px; border-radius:18px;
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.18);
+  box-shadow:0 24px 60px rgba(0,0,0,.45);
+  color:#fff; text-align:right;
+}
+#savedCard h3{
+  margin:0 0 10px; font-weight:900; font-size:1.2rem;
+  background:linear-gradient(90deg,#fff,#d9d2ff 45%,#ffc7ea);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+#savedList{list-style:none; padding:0; margin:10px 0 0}
+#savedList li{
+  padding:.45rem .6rem; border-radius:10px; margin:.25rem 0;
+  background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.16);
+}
+#closeSaved{
+  margin-top:10px; border:0; cursor:pointer;
+  padding:.6rem .9rem; border-radius:10px; font-weight:800;
+  background:linear-gradient(90deg,#7c4dff,#ff6ec7); color:#0f0a1f;
+}
+
+
+/* ========== أوقفي كل أنيميشن دخول ========== */
+h1, button, #sosoStats, .tableWrap, h2, .tableTitle {
+  animation: none !important;      /* إلغاء أي أنيميشن سابقة */
+  transform: translateY(0) !important;  /* منع النزول/الطلوع */
+}
+
+/* ========== نبضة خفيفة عند الهوفر فقط ========== */
+@keyframes sosoPulse {
+  0%,100% { transform: scale(1); }
+  50%     { transform: scale(1.06); }
+}
+
+/* زر ينبض عند المرور فقط (بدون تكرار) */
+button:hover {
+  animation: sosoPulse .55s ease;  /* مرة واحدة */
+}
+
+/* لمعة خفيفة للزر وقت الهوفر (اختياري) */
+button:hover {
+  filter: brightness(8.06);
+  box-shadow: 0 10px 28px rgba(255,110,199,.25);
+}
+
+/* حركة إبراز عند تمرير الماوس */
+button {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+button:hover {
+  transform: scale(1.08); /* يكبر شوي */
+  box-shadow: 0 12px 30px rgba(255, 120, 220, 0.5); /* يلمع */
+  z-index: 5; /* يخليه يبرز فوق */
+}
+
+#topbar button {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+#topbar button:hover {
+  transform: scale(1.15); /* يكبر أكثر عشان يبان */
+  box-shadow: 0 0 25px rgba(255, 100, 200, 0.8), 
+              0 0 50px rgba(150, 50, 255, 0.6); /* توهج بنفسجي وردي */
+  z-index: 10;
+}
+
+
+/* عدّاد الكلمات المحفوظة */
+#savedCounterBox{
+  display:inline-flex; align-items:center; gap:8px;
+  padding:6px 12px; border-radius:12px;
+  font-weight:800; font-size:15px; color:#fff;
+  background:linear-gradient(135deg,#57d898,#ff6ec7);
+  box-shadow:0 4px 12px rgba(0,0,0,.25);
+  backdrop-filter:blur(6px);
+  margin-inline-start:12px; /* يجي جنب الأزرار */
+}
+#savedCounterBox .num{ color:#ffebff; font-size:16px }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ✨ التوب بار */
+#topBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 30px;
+  background: linear-gradient(90deg,#2c003e,#5d007d);
+  border-radius: 14px;
+  margin-bottom: 25px;
+  min-height: 80px;
+  
+}
+
+/* ✨ العنوان */
+#topBar h1 {
+  margin: 0;
+  font-size: 22px;
+  color: #fff;
+  white-space: nowrap;
+}
+
+/* ✨ شريط الأزرار */
+#topBar .actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: nowrap;
+}
+
+/* ✨ الأزرار العادية */
+#topBar .actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  min-width: 140px;
+  height: 44px;
+  padding: 0 16px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  border: none;
+  color: #fff;
+  background: linear-gradient(135deg,#7e3dc3,#000000); /* الأزرق/بنفسجي */
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+#topBar .actions button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(0,0,0,.3);
+}
+
+/* ✨ زر اختبار اليوم */
+#topBar .actions .main {
+  background: linear-gradient(135deg,#ff00cc,#333399); /* وردي/بنفسجي */
+  color: #fff;
+  min-width: 160px;
+}
+
+/* ✨ عداد كلمة محفوظة */
+#savedCounterBox {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: bold;
+  padding: 6px 14px;
+  border-radius: 16px;
+  background: linear-gradient(135deg,#00c853,#64dd17); /* أخضر */
+  color: #fff;
+  white-space: nowrap;
+  min-width: 120px;
+}
+#savedCounterBox span {
+  margin-inline: 4px;
+  font-weight: 800;
+}
+
+
+/* الصندوق اللي يحتوي الزرين */
+.main-box {
+  display: flex;
+  align-items: center;
+  gap: 12px; /* مسافة بينهم */
+  background: linear-gradient(135deg,#ff00cc,#ff66cc);
+  padding: 10px 18px;
+  border-radius: 16px;
+  box-shadow: 0 0 15px rgba(255,0,204,0.4);
+}
+
+/* زر اختبار اليوم */
+.main-box .main {
+  background: transparent;
+  color: white;
+  font-weight: bold;
+  font-size: 16px;
+  border: none;
+  cursor: pointer;
+}
+
+/* عداد الكلمات */
+#savedCounterBox {
+  background: rgba(55, 198, 91, 0.952);
+  padding: 6px 12px;
+  border-radius: 12px;
+  color: #fff;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+
+
+
+
+/* شاشة الترحيب كاملة */
+.welcome-overlay{
+  position:fixed; inset:0; z-index:99999;
+  display:flex; align-items:center; justify-content:center;
+  background: radial-gradient(1200px 600px at 20% 0%, rgba(255,0,204,.18), transparent),
+              radial-gradient(1000px 700px at 120% 100%, rgba(102,0,255,.18), transparent),
+              rgba(10, 0, 30, .85);
+  backdrop-filter: blur(8px);
+}
+
+/* بطاقة الترحيب */
+.welcome-card{
+  width:min(92vw,560px);
+  padding:28px 22px;
+  border-radius:20px;
+  color:#fff;
+  background: linear-gradient(135deg, rgba(255,255,255,.10), rgba(255,255,255,.06));
+  border:1px solid rgba(255,255,255,.18);
+  box-shadow: 0 25px 60px rgba(0,0,0,.55), 0 0 0 6px rgba(255,0,204,.10) inset;
+  text-align:center;
+  animation: pop .4s ease;
+}
+@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:scale(1);opacity:1}}
+
+.welcome-card h1{ margin:0 0 .3rem; font-size:clamp(26px, 4vw, 34px); }
+.welcome-card p{ margin:.2rem 0 1rem; opacity:.9 }
+
+.welcome-row{
+  display:flex; gap:10px; justify-content:center; align-items:center;
+  margin:.4rem 0 1rem;
+}
+#welcomeName{
+  width:70%; height:46px; border-radius:12px; border:none; outline:none;
+  padding:0 14px; color:#fff;
+  background: rgba(0,0,0,.35);
+}
+#welcomeGo{
+  height:46px; padding:0 16px; border:none; border-radius:12px; cursor:pointer;
+  font-weight:800; color:#fff; letter-spacing:.3px;
+  background: linear-gradient(135deg,#ff2aa1,#8b46ff);
+  box-shadow: 0 10px 25px rgba(139,70,255,.35);
+  transition: transform .15s ease;
+}
+#welcomeGo:hover{ transform: translateY(-1px); }
+
+.hint{ opacity:.8 }
+
+/* إخفاء الشاشة بعد الدخول */
+.welcome-hide{ display:none; }
+
+
+
+
+</style>
+</head>
+
+<body>
+
+<div id="welcomeOverlay" class="welcome-overlay">
+  <div class="welcome-card">
+    <h1>مرحبًا 👋</h1>
+    <p>اكتبي اسم المستخدم لبدء التعلّم</p>
+
+    <div class="welcome-row">
+      <input id="welcomeName" type="text" placeholder="مثال: Soso">
+      <button id="welcomeGo">دخول</button>
+    </div>
+  </div>
+</div>
+
+
+  <!-- بعدها يجي باقي الصفحة -->
+  <header>
+    ...
+  </header>
+  <header>
+
+
+   <div id="userBox" style="text-align:center; margin:30px; font-weight:bold; color: #e9d3d3;"></div>
+
+<script>
+function showUser(){
+  const name = localStorage.getItem("soso:currentUser") || "guest";
+  const box  = document.getElementById("userBox");
+  if(box) box.textContent = "👤 المستخدم الحالي: " + name;
+}
+
+// تحديث الاسم أول ما تدخل + بعد أي تغيير
+document.addEventListener("DOMContentLoaded", showUser);
+if(window.SOSO_SAVE){
+  const oldSwitch = SOSO_SAVE.switchUser;
+  SOSO_SAVE.switchUser = (n)=>{
+    oldSwitch(n);
+    showUser();
+  };
+}
+</script> 
+<div id="topBar">
+  <h1>📖 قاموس الناطق – 1000 كلمة</h1>
+
+  <div class="actions">
+    <!-- اختبارات عادية -->
+    <button type="button" onclick="startQuiz('EN2AR')">📝 EN → AR</button>
+    <button type="button" onclick="startQuiz('AR2EN')">📝 AR → EN</button>
+
+    <!-- اختبارات من المحفوظ ✅ (اختياري) -->
+    <button type="button" onclick="startSavedQuiz('EN2AR')">⭐ المحفوظ EN → AR</button>
+    <button type="button" onclick="startSavedQuiz('AR2EN')">⭐ المحفوظ AR → EN</button>
+
+    <!-- زر اليوم مميز وأكبر -->
+    
+  <button type="button" class="main" onclick="startQuiz('EN2AR')">🔄 اختبار اليوم</button>
+  <div id="savedCounterBox">✅ <span id="savedCounter">0</span>كلمة محفوظة</div>
+ 
+</div>
+</div>
+
+
+<div id="savedModal">
+  <div id="savedCard">
+    <h3>⭐ كلماتك المحفوظة</h3>
+    <ul id="savedList"></ul>
+    <button id="closeSaved">إغلاق</button>
+  </div>
+</div>
+
+<!-- 🎯 لوحة التقدم هنا -->
+<div id="sosoStats" style="max-width:700px;margin:1rem auto;">
+  <h3>تقدّمك</h3>
+  <div class="soso-progress"><div id="sosoProgressBar"></div></div>
+  <div class="meta">
+    <span id="sosoLast" class="badgeTiny">آخر نتيجة: —</span>
+    <span id="sosoBest" class="badgeTiny" style="margin-inline-start:.4rem">أفضل نتيجة: —</span>
+    <span id="sosoAttempts" class="badgeTiny" style="margin-inline-start:.4rem">محاولات: 0</span>
+  </div>
+  <table id="sosoHistory">
+    <thead><tr><th>التاريخ</th><th>الوضع</th><th>الدرجة</th><th>%</th></tr></thead>
+    <tbody id="sosoHistoryBody"></tbody>
+  </table>
+</div>
+
+
+
+<!-- بعدين يجي الجدول -->
+
+      <div id="audioStatus" class="subtitle"></div>
+      <div id="catIndex" class="cat-index"></div>
+    </div>
+  </header>
+
+  <main class="container" id="mainwrap">
+    <!-- Quiz -->
+
+
+    <!-- هنا تبدأ المجموعات -->
+    <div id="groupsRoot">
+     <!-- === Group 1: Family (10) === -->
+<section class="group">
+  <h2 class="group-title">Family 👨‍👩‍👧‍👦</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>English</th><th>العربية</th><th>Play</th></tr></thead>
+      <tbody>
+<tr><td class="en">Nephew</td><td class="ar">ابن الأخ/الأخت</td><td class="btn-cell"><button class="speak-btn" onclick="speak('Nephew')">🔊</button></td></tr>
+<tr><td class="en">Niece</td><td class="ar">ابنة الأخ/الأخت</td><td class="btn-cell"><button class="speak-btn" onclick="speak('Niece')">🔊</button></td></tr>
+<tr><td class="en">Stepfather</td><td class="ar">زوج الأم</td><td class="btn-cell"><button class="speak-btn" onclick="speak('Stepfather')">🔊</button></td></tr>
+<tr><td class="en">Stepmother</td><td class="ar">زوجة الأب</td><td class="btn-cell"><button class="speak-btn" onclick="speak('Stepmother')">🔊</button></td></tr>
+<tr><td class="en">Twin</td><td class="ar">توأم</td><td class="btn-cell"><button class="speak-btn" onclick="speak('Twin')">🔊</button></td></tr>
+<tr><td class="en">Only child</td><td class="ar">ابن وحيد</td><td class="btn-cell"><button class="speak-btn" onclick="speak('Only child')">🔊</button></td></tr>
+<tr><td class="en">Relative</td><td class="ar">قريب</td><td class="btn-cell"><button class="speak-btn" onclick="speak('Relative')">🔊</button></td></tr>
+<tr><td class="en">Ancestor</td><td class="ar">سلف</td><td class="btn-cell"><button class="speak-btn" onclick="speak('Ancestor')">🔊</button></td></tr>
+<tr><td class="en">Descendant</td><td class="ar">نسل/ذرية</td><td class="btn-cell"><button class="speak-btn" onclick="speak('Descendant')">🔊</button></td></tr>
+<tr><td class="en">Generation</td><td class="ar">جيل</td><td class="btn-cell"><button class="speak-btn" onclick="speak('Generation')">🔊</button></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- === Group 2: Food (10) === -->
+<section class="group">
+  <h2 class="group-title">Food 🍎</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>English</th><th>العربية</th><th>Play</th></tr></thead>
+      <tbody>
+<tr><td class="en">Olive</td><td class="ar">زيتون</td><td class="btn-cell"><button class="speak-btn" onclick="speak('Olive')">🔊</button></td></tr>
+<tr><td class="en">Cucumber</td><td class="ar">خيار</td><td class="btn-cell"><button class="speak-btn" onclick="speak('Cucumber')">🔊</button></td></tr>
+<tr><td class="en">Lettuce</td><td class="ar">خس</td><td class="btn-cell"><button class="speak-btn" onclick="speak('Lettuce')">🔊</button></td></tr>
+<tr><td class="en">Chickpeas</td><td class="ar">حمص</td><td class="btn-cell"><button class="speak-btn" onclick="speak('Chickpeas')">🔊</button></td></tr>
+<tr><td class="en">Beans</td><td class="ar">فاصوليا</td><td class="btn-cell"><button class="speak-btn" onclick="speak('Beans')">🔊</button></td></tr>
+<tr><td class="en">Lentils</td><td class="ar">عدس</td><td class="btn-cell"><button class="speak-btn" onclick="speak('Lentils')">🔊</button></td></tr>
+<tr><td class="en">Spices</td><td class="ar">بهارات</td><td class="btn-cell"><button class="speak-btn" onclick="speak('Spices')">🔊</button></td></tr>
+<tr><td class="en">Herbs</td><td class="ar">أعشاب</td><td class="btn-cell"><button class="speak-btn" onclick="speak('Herbs')">🔊</button></td></tr>
+<tr><td class="en">Grilled</td><td class="ar">مشوي</td><td class="btn-cell"><button class="speak-btn" onclick="speak('Grilled')">🔊</button></td></tr>
+<tr><td class="en">Boiled</td><td class="ar">مسلوق</td><td class="btn-cell"><button class="speak-btn" onclick="speak('Boiled')">🔊</button></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- === Group 3: Verbs (10) === -->
+<section class="group">
+  <h2 class="group-title">Verbs ⚡</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>English</th><th>العربية</th><th>Play</th></tr></thead>
+      <tbody>
+<tr><td class="en">Decide</td><td class="ar">يقرر</td><td class="btn-cell"><button class="speak-btn" onclick="speak('Decide')">🔊</button></td></tr>
+<tr><td class="en">Create</td><td class="ar">ينشئ</td><td class="btn-cell"><button class="speak-btn" onclick="speak('Create')">🔊</button></td></tr>
+<tr><td class="en">Develop</td><td class="ar">يطور</td><td class="btn-cell"><button class="speak-btn" onclick="speak('Develop')">🔊</button></td></tr>
+<tr><td class="en">Improve</td><td class="ar">يحسن</td><td class="btn-cell"><button class="speak-btn" onclick="speak('Improve')">🔊</button></td></tr>
+<tr><td class="en">Plan</td><td class="ar">يخطط</td><td class="btn-cell"><button class="speak-btn" onclick="speak('Plan')">🔊</button></td></tr>
+<tr><td class="en">Choose</td><td class="ar">يختار</td><td class="btn-cell"><button class="speak-btn" onclick="speak('Choose')">🔊</button></td></tr>
+<tr><td class="en">Achieve</td><td class="ar">يحقق</td><td class="btn-cell"><button class="speak-btn" onclick="speak('Achieve')">🔊</button></td></tr>
+<tr><td class="en">Support</td><td class="ar">يدعم</td><td class="btn-cell"><button class="speak-btn" onclick="speak('Support')">🔊</button></td></tr>
+<tr><td class="en">Save</td><td class="ar">ينقذ/يحفظ</td><td class="btn-cell"><button class="speak-btn" onclick="speak('Save')">🔊</button></td></tr>
+<tr><td class="en">Protect</td><td class="ar">يحمي</td><td class="btn-cell"><button class="speak-btn" onclick="speak('Protect')">🔊</button></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section class="group">
+  <h2 class="group-title">Adjectives 🌟</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>English</th><th>العربية</th><th>Play</th></tr></thead><tbody>
+<tr><td class="en">Brave</td><td class="ar">شجاع</td><td class="btn-cell"><button onclick="speak('Brave')">🔊</button></td></tr>
+<tr><td class="en">Calm</td><td class="ar">هادئ</td><td class="btn-cell"><button onclick="speak('Calm')">🔊</button></td></tr>
+<tr><td class="en">Polite</td><td class="ar">مؤدب</td><td class="btn-cell"><button onclick="speak('Polite')">🔊</button></td></tr>
+<tr><td class="en">Rude</td><td class="ar">وقح</td><td class="btn-cell"><button onclick="speak('Rude')">🔊</button></td></tr>
+<tr><td class="en">Honest</td><td class="ar">صادق</td><td class="btn-cell"><button onclick="speak('Honest')">🔊</button></td></tr>
+<tr><td class="en">Lazy</td><td class="ar">كسول</td><td class="btn-cell"><button onclick="speak('Lazy')">🔊</button></td></tr>
+<tr><td class="en">Active</td><td class="ar">نشيط</td><td class="btn-cell"><button onclick="speak('Active')">🔊</button></td></tr>
+<tr><td class="en">Generous</td><td class="ar">كريم</td><td class="btn-cell"><button onclick="speak('Generous')">🔊</button></td></tr>
+<tr><td class="en">Kind</td><td class="ar">طيب</td><td class="btn-cell"><button onclick="speak('Kind')">🔊</button></td></tr>
+<tr><td class="en">Clever</td><td class="ar">ذكي</td><td class="btn-cell"><button onclick="speak('Clever')">🔊</button></td></tr>
+    </tbody></table></div>
+</section>
+<section class="group">
+  <h2 class="group-title">School 📚</h2>
+  <div class="table-wrap"><table>
+<thead><tr><th>English</th><th>العربية</th><th>Play</th></tr></thead><tbody>
+<tr><td class="en">Teacher</td><td class="ar">معلّم</td><td><button onclick="speak('Teacher')">🔊</button></td></tr>
+<tr><td class="en">Student</td><td class="ar">طالب</td><td><button onclick="speak('Student')">🔊</button></td></tr>
+<tr><td class="en">Lesson</td><td class="ar">درس</td><td><button onclick="speak('Lesson')">🔊</button></td></tr>
+<tr><td class="en">Exam</td><td class="ar">اختبار</td><td><button onclick="speak('Exam')">🔊</button></td></tr>
+<tr><td class="en">Homework</td><td class="ar">واجب</td><td><button onclick="speak('Homework')">🔊</button></td></tr>
+<tr><td class="en">Library</td><td class="ar">مكتبة</td><td><button onclick="speak('Library')">🔊</button></td></tr>
+<tr><td class="en">Notebook</td><td class="ar">دفتر</td><td><button onclick="speak('Notebook')">🔊</button></td></tr>
+<tr><td class="en">Pen</td><td class="ar">قلم</td><td><button onclick="speak('Pen')">🔊</button></td></tr>
+<tr><td class="en">Board</td><td class="ar">سبورة</td><td><button onclick="speak('Board')">🔊</button></td></tr>
+<tr><td class="en">Classroom</td><td class="ar">فصل</td><td><button onclick="speak('Classroom')">🔊</button></td></tr>
+</tbody></table></div>
+</section>
+<section class="group">
+  <h2 class="group-title">Work 💼</h2>
+  <div class="table-wrap"><table>
+<thead><tr><th>English</th><th>العربية</th><th>Play</th></tr></thead><tbody>
+<tr><td class="en">Boss</td><td class="ar">مدير</td><td><button onclick="speak('Boss')">🔊</button></td></tr>
+<tr><td class="en">Employee</td><td class="ar">موظف</td><td><button onclick="speak('Employee')">🔊</button></td></tr>
+<tr><td class="en">Meeting</td><td class="ar">اجتماع</td><td><button onclick="speak('Meeting')">🔊</button></td></tr>
+<tr><td class="en">Salary</td><td class="ar">راتب</td><td><button onclick="speak('Salary')">🔊</button></td></tr>
+<tr><td class="en">Office</td><td class="ar">مكتب</td><td><button onclick="speak('Office')">🔊</button></td></tr>
+<tr><td class="en">Project</td><td class="ar">مشروع</td><td><button onclick="speak('Project')">🔊</button></td></tr>
+<tr><td class="en">Task</td><td class="ar">مهمة</td><td><button onclick="speak('Task')">🔊</button></td></tr>
+<tr><td class="en">Report</td><td class="ar">تقرير</td><td><button onclick="speak('Report')">🔊</button></td></tr>
+<tr><td class="en">Team</td><td class="ar">فريق</td><td><button onclick="speak('Team')">🔊</button></td></tr>
+<tr><td class="en">Client</td><td class="ar">عميل</td><td><button onclick="speak('Client')">🔊</button></td></tr>
+</tbody></table></div>
+</section>
+<section class="group">
+  <h2 class="group-title">Travel ✈️</h2>
+  <div class="table-wrap"><table>
+<thead><tr><th>English</th><th>العربية</th><th>Play</th></tr></thead><tbody>
+<tr><td class="en">Ticket</td><td class="ar">تذكرة</td><td><button onclick="speak('Ticket')">🔊</button></td></tr>
+<tr><td class="en">Passport</td><td class="ar">جواز سفر</td><td><button onclick="speak('Passport')">🔊</button></td></tr>
+<tr><td class="en">Visa</td><td class="ar">تأشيرة</td><td><button onclick="speak('Visa')">🔊</button></td></tr>
+<tr><td class="en">Luggage</td><td class="ar">أمتعة</td><td><button onclick="speak('Luggage')">🔊</button></td></tr>
+<tr><td class="en">Suitcase</td><td class="ar">حقيبة سفر</td><td><button onclick="speak('Suitcase')">🔊</button></td></tr>
+<tr><td class="en">Flight</td><td class="ar">رحلة جوية</td><td><button onclick="speak('Flight')">🔊</button></td></tr>
+<tr><td class="en">Airport</td><td class="ar">مطار</td><td><button onclick="speak('Airport')">🔊</button></td></tr>
+<tr><td class="en">Hotel</td><td class="ar">فندق</td><td><button onclick="speak('Hotel')">🔊</button></td></tr>
+<tr><td class="en">Reservation</td><td class="ar">حجز</td><td><button onclick="speak('Reservation')">🔊</button></td></tr>
+<tr><td class="en">Tourist</td><td class="ar">سائح</td><td><button onclick="speak('Tourist')">🔊</button></td></tr>
+</tbody></table></div>
+</section>
+<section class="group">
+  <h2 class="group-title">Technology 💻</h2>
+  <div class="table-wrap"><table>
+<thead><tr><th>English</th><th>العربية</th><th>Play</th></tr></thead><tbody>
+<tr><td class="en">Internet</td><td class="ar">إنترنت</td><td><button onclick="speak('Internet')">🔊</button></td></tr>
+<tr><td class="en">Website</td><td class="ar">موقع إلكتروني</td><td><button onclick="speak('Website')">🔊</button></td></tr>
+<tr><td class="en">Email</td><td class="ar">بريد إلكتروني</td><td><button onclick="speak('Email')">🔊</button></td></tr>
+<tr><td class="en">Password</td><td class="ar">كلمة مرور</td><td><button onclick="speak('Password')">🔊</button></td></tr>
+<tr><td class="en">File</td><td class="ar">ملف</td><td><button onclick="speak('File')">🔊</button></td></tr>
+<tr><td class="en">Folder</td><td class="ar">مجلد</td><td><button onclick="speak('Folder')">🔊</button></td></tr>
+<tr><td class="en">Download</td><td class="ar">تحميل</td><td><button onclick="speak('Download')">🔊</button></td></tr>
+<tr><td class="en">Upload</td><td class="ar">رفع</td><td><button onclick="speak('Upload')">🔊</button></td></tr>
+<tr><td class="en">Keyboard</td><td class="ar">لوحة مفاتيح</td><td><button onclick="speak('Keyboard')">🔊</button></td></tr>
+<tr><td class="en">Screen</td><td class="ar">شاشة</td><td><button onclick="speak('Screen')">🔊</button></td></tr>
+</tbody></table></div>
+</section>
+<section class="group">
+  <h2 class="group-title">Health 🏥</h2>
+  <div class="table-wrap"><table>
+<thead><tr><th>English</th><th>العربية</th><th>Play</th></tr></thead><tbody>
+<tr><td class="en">Doctor</td><td class="ar">طبيب</td><td><button onclick="speak('Doctor')">🔊</button></td></tr>
+<tr><td class="en">Nurse</td><td class="ar">ممرضة</td><td><button onclick="speak('Nurse')">🔊</button></td></tr>
+<tr><td class="en">Patient</td><td class="ar">مريض</td><td><button onclick="speak('Patient')">🔊</button></td></tr>
+<tr><td class="en">Medicine</td><td class="ar">دواء</td><td><button onclick="speak('Medicine')">🔊</button></td></tr>
+<tr><td class="en">Hospital</td><td class="ar">مستشفى</td><td><button onclick="speak('Hospital')">🔊</button></td></tr>
+<tr><td class="en">Pain</td><td class="ar">ألم</td><td><button onclick="speak('Pain')">🔊</button></td></tr>
+<tr><td class="en">Disease</td><td class="ar">مرض</td><td><button onclick="speak('Disease')">🔊</button></td></tr>
+<tr><td class="en">Healthy</td><td class="ar">صحي</td><td><button onclick="speak('Healthy')">🔊</button></td></tr>
+<tr><td class="en">Checkup</td><td class="ar">فحص</td><td><button onclick="speak('Checkup')">🔊</button></td></tr>
+<tr><td class="en">Emergency</td><td class="ar">طوارئ</td><td><button onclick="speak('Emergency')">🔊</button></td></tr>
+</tbody></table></div>
+</section>
+<section class="group">
+  <h2 class="group-title">Nature 🌳</h2>
+  <div class="table-wrap"><table>
+<thead><tr><th>English</th><th>العربية</th><th>Play</th></tr></thead><tbody>
+<tr><td class="en">Tree</td><td class="ar">شجرة</td><td><button onclick="speak('Tree')">🔊</button></td></tr>
+<tr><td class="en">Flower</td><td class="ar">زهرة</td><td><button onclick="speak('Flower')">🔊</button></td></tr>
+<tr><td class="en">Leaf</td><td class="ar">ورقة شجر</td><td><button onclick="speak('Leaf')">🔊</button></td></tr>
+<tr><td class="en">Grass</td><td class="ar">عشب</td><td><button onclick="speak('Grass')">🔊</button></td></tr>
+<tr><td class="en">Sun</td><td class="ar">شمس</td><td><button onclick="speak('Sun')">🔊</button></td></tr>
+<tr><td class="en">Moon</td><td class="ar">قمر</td><td><button onclick="speak('Moon')">🔊</button></td></tr>
+<tr><td class="en">Star</td><td class="ar">نجم</td><td><button onclick="speak('Star')">🔊</button></td></tr>
+<tr><td class="en">Sky</td><td class="ar">سماء</td><td><button onclick="speak('Sky')">🔊</button></td></tr>
+<tr><td class="en">Rain</td><td class="ar">مطر</td><td><button onclick="speak('Rain')">🔊</button></td></tr>
+<tr><td class="en">Wind</td><td class="ar">ريح</td><td><button onclick="speak('Wind')">🔊</button></td></tr>
+</tbody></table></div>
+</section>
+<section class="group">
+  <h2 class="group-title">Emotions 😊</h2>
+  <div class="table-wrap"><table>
+<thead><tr><th>English</th><th>العربية</th><th>Play</th></tr></thead><tbody>
+<tr><td class="en">Angry</td><td class="ar">غاضب</td><td><button onclick="speak('Angry')">🔊</button></td></tr>
+<tr><td class="en">Excited</td><td class="ar">متحمس</td><td><button onclick="speak('Excited')">🔊</button></td></tr>
+<tr><td class="en">Afraid</td><td class="ar">خائف</td><td><button onclick="speak('Afraid')">🔊</button></td></tr>
+<tr><td class="en">Worried</td><td class="ar">قلق</td><td><button onclick="speak('Worried')">🔊</button></td></tr>
+<tr><td class="en">Proud</td><td class="ar">فخور</td><td><button onclick="speak('Proud')">🔊</button></td></tr>
+<tr><td class="en">Surprised</td><td class="ar">مندهش</td><td><button onclick="speak('Surprised')">🔊</button></td></tr>
+<tr><td class="en">Confident</td><td class="ar">واثق</td><td><button onclick="speak('Confident')">🔊</button></td></tr>
+<tr><td class="en">Lonely</td><td class="ar">وحيد</td><td><button onclick="speak('Lonely')">🔊</button></td></tr>
+<tr><td class="en">Hopeful</td><td class="ar">مليء بالأمل</td><td><button onclick="speak('Hopeful')">🔊</button></td></tr>
+<tr><td class="en">Jealous</td><td class="ar">غيور</td><td><button onclick="speak('Jealous')">🔊</button></td></tr>
+</tbody></table></div>
+</section>
+<section class="group">
+  <h2 class="group-title">Colors 🎨</h2>
+  <div class="table-wrap"><table>
+<thead><tr><th>English</th><th>العربية</th><th>Play</th></tr></thead><tbody>
+<tr><td class="en">Red</td><td class="ar">أحمر</td><td><button onclick="speak('Red')">🔊</button></td></tr>
+<tr><td class="en">Blue</td><td class="ar">أزرق</td><td><button onclick="speak('Blue')">🔊</button></td></tr>
+<tr><td class="en">Green</td><td class="ar">أخضر</td><td><button onclick="speak('Green')">🔊</button></td></tr>
+<tr><td class="en">Yellow</td><td class="ar">أصفر</td><td><button onclick="speak('Yellow')">🔊</button></td></tr>
+<tr><td class="en">Black</td><td class="ar">أسود</td><td><button onclick="speak('Black')">🔊</button></td></tr>
+<tr><td class="en">White</td><td class="ar">أبيض</td><td><button onclick="speak('White')">🔊</button></td></tr>
+<tr><td class="en">Brown</td><td class="ar">بني</td><td><button onclick="speak('Brown')">🔊</button></td></tr>
+<tr><td class="en">Purple</td><td class="ar">بنفسجي</td><td><button onclick="speak('Purple')">🔊</button></td></tr>
+<tr><td class="en">Orange</td><td class="ar">برتقالي</td><td><button onclick="speak('Orange')">🔊</button></td></tr>
+<tr><td class="en">Pink</td><td class="ar">وردي</td><td><button onclick="speak('Pink')">🔊</button></td></tr>
+</tbody></table></div>
+</section>
+<section class="group">
+  <h2 class="group-title">Weather ⛅</h2>
+  <div class="table-wrap"><table>
+     <thead><tr><th>English</th><th>العربية</th><th>Play</th></tr></thead>
+<tr><td class="en">Sunny</td><td class="ar">مشمس</td><td><button onclick="speak('Sunny')">🔊</button></td></tr>
+<tr><td class="en">Cloudy</td><td class="ar">غائم</td><td><button onclick="speak('Cloudy')">🔊</button></td></tr>
+<tr><td class="en">Rainy</td><td class="ar">ممطر</td><td><button onclick="speak('Rainy')">🔊</button></td></tr>
+<tr><td class="en">Windy</td><td class="ar">عاصف</td><td><button onclick="speak('Windy')">🔊</button></td></tr>
+<tr><td class="en">Storm</td><td class="ar">عاصفة</td><td><button onclick="speak('Storm')">🔊</button></td></tr>
+<tr><td class="en">Snow</td><td class="ar">ثلج</td><td><button onclick="speak('Snow')">🔊</button></td></tr>
+<tr><td class="en">Fog</td><td class="ar">ضباب</td><td><button onclick="speak('Fog')">🔊</button></td></tr>
+<tr><td class="en">Thunder</td><td class="ar">رعد</td><td><button onclick="speak('Thunder')">🔊</button></td></tr>
+<tr><td class="en">Lightning</td><td class="ar">برق</td><td><button onclick="speak('Lightning')">🔊</button></td></tr>
+<tr><td class="en">Temperature</td><td class="ar">درجة الحرارة</td><td><button onclick="speak('Temperature')">🔊</button></td></tr>
+</table></div>
+</section>
+<section class="group">
+  <h2 class="group-title">Time & Days ⏰</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>English</th><th>العربية</th><th>Play</th></tr></thead>
+<tr><td class="en">Morning</td><td class="ar">صباح</td><td><button onclick="speak('Morning')">🔊</button></td></tr>
+<tr><td class="en">Afternoon</td><td class="ar">ظهر</td><td><button onclick="speak('Afternoon')">🔊</button></td></tr>
+<tr><td class="en">Evening</td><td class="ar">مساء</td><td><button onclick="speak('Evening')">🔊</button></td></tr>
+<tr><td class="en">Night</td><td class="ar">ليل</td><td><button onclick="speak('Night')">🔊</button></td></tr>
+<tr><td class="en">Today</td><td class="ar">اليوم</td><td><button onclick="speak('Today')">🔊</button></td></tr>
+<tr><td class="en">Tomorrow</td><td class="ar">غداً</td><td><button onclick="speak('Tomorrow')">🔊</button></td></tr>
+<tr><td class="en">Yesterday</td><td class="ar">أمس</td><td><button onclick="speak('Yesterday')">🔊</button></td></tr>
+<tr><td class="en">Week</td><td class="ar">أسبوع</td><td><button onclick="speak('Week')">🔊</button></td></tr>
+<tr><td class="en">Month</td><td class="ar">شهر</td><td><button onclick="speak('Month')">🔊</button></td></tr>
+<tr><td class="en">Year</td><td class="ar">سنة</td><td><button onclick="speak('Year')">🔊</button></td></tr>
+</table></div>
+</section>
+<section class="group">
+  <h2 class="group-title">Transportation 🚗</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>English</th><th>العربية</th><th>Play</th></tr></thead>
+<tr><td class="en">Car</td><td class="ar">سيارة</td><td><button onclick="speak('Car')">🔊</button></td></tr>
+<tr><td class="en">Bus</td><td class="ar">باص</td><td><button onclick="speak('Bus')">🔊</button></td></tr>
+<tr><td class="en">Train</td><td class="ar">قطار</td><td><button onclick="speak('Train')">🔊</button></td></tr>
+<tr><td class="en">Plane</td><td class="ar">طائرة</td><td><button onclick="speak('Plane')">🔊</button></td></tr>
+<tr><td class="en">Ship</td><td class="ar">سفينة</td><td><button onclick="speak('Ship')">🔊</button></td></tr>
+<tr><td class="en">Boat</td><td class="ar">قارب</td><td><button onclick="speak('Boat')">🔊</button></td></tr>
+<tr><td class="en">Bicycle</td><td class="ar">دراجة</td><td><button onclick="speak('Bicycle')">🔊</button></td></tr>
+<tr><td class="en">Motorcycle</td><td class="ar">دراجة نارية</td><td><button onclick="speak('Motorcycle')">🔊</button></td></tr>
+<tr><td class="en">Taxi</td><td class="ar">تاكسي</td><td><button onclick="speak('Taxi')">🔊</button></td></tr>
+<tr><td class="en">Subway</td><td class="ar">مترو</td><td><button onclick="speak('Subway')">🔊</button></td></tr>
+</table></div>
+</section>
+<section class="group">
+  <h2 class="group-title">Body Parts 🧍</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>English</th><th>العربية</th><th>Play</th></tr></thead>
+<tr><td class="en">Head</td><td class="ar">رأس</td><td><button onclick="speak('Head')">🔊</button></td></tr>
+<tr><td class="en">Hair</td><td class="ar">شعر</td><td><button onclick="speak('Hair')">🔊</button></td></tr>
+<tr><td class="en">Face</td><td class="ar">وجه</td><td><button onclick="speak('Face')">🔊</button></td></tr>
+<tr><td class="en">Eye</td><td class="ar">عين</td><td><button onclick="speak('Eye')">🔊</button></td></tr>
+<tr><td class="en">Ear</td><td class="ar">أذن</td><td><button onclick="speak('Ear')">🔊</button></td></tr>
+<tr><td class="en">Nose</td><td class="ar">أنف</td><td><button onclick="speak('Nose')">🔊</button></td></tr>
+<tr><td class="en">Mouth</td><td class="ar">فم</td><td><button onclick="speak('Mouth')">🔊</button></td></tr>
+<tr><td class="en">Hand</td><td class="ar">يد</td><td><button onclick="speak('Hand')">🔊</button></td></tr>
+<tr><td class="en">Leg</td><td class="ar">رِجل</td><td><button onclick="speak('Leg')">🔊</button></td></tr>
+<tr><td class="en">Heart</td><td class="ar">قلب</td><td><button onclick="speak('Heart')">🔊</button></td></tr>
+</table></div>
+</section>
+<section class="group">
+  <h2 class="group-title">Body Parts 🧍</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>English</th><th>العربية</th><th>Play</th></tr></thead>
+<tr><td class="en">Head</td><td class="ar">رأس</td><td><button onclick="speak('Head')">🔊</button></td></tr>
+<tr><td class="en">Hair</td><td class="ar">شعر</td><td><button onclick="speak('Hair')">🔊</button></td></tr>
+<tr><td class="en">Face</td><td class="ar">وجه</td><td><button onclick="speak('Face')">🔊</button></td></tr>
+<tr><td class="en">Eye</td><td class="ar">عين</td><td><button onclick="speak('Eye')">🔊</button></td></tr>
+<tr><td class="en">Ear</td><td class="ar">أذن</td><td><button onclick="speak('Ear')">🔊</button></td></tr>
+<tr><td class="en">Nose</td><td class="ar">أنف</td><td><button onclick="speak('Nose')">🔊</button></td></tr>
+<tr><td class="en">Mouth</td><td class="ar">فم</td><td><button onclick="speak('Mouth')">🔊</button></td></tr>
+<tr><td class="en">Hand</td><td class="ar">يد</td><td><button onclick="speak('Hand')">🔊</button></td></tr>
+<tr><td class="en">Leg</td><td class="ar">رِجل</td><td><button onclick="speak('Leg')">🔊</button></td></tr>
+<tr><td class="en">Heart</td><td class="ar">قلب</td><td><button onclick="speak('Heart')">🔊</button></td></tr>
+</table></div>
+</section>
+<section class="group">
+  <h2 class="group-title">Clothes 👕</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>English</th><th>العربية</th><th>Play</th></tr></thead>
+<tr><td class="en">Shirt</td><td class="ar">قميص</td><td><button onclick="speak('Shirt')">🔊</button></td></tr>
+<tr><td class="en">Trousers</td><td class="ar">بنطال</td><td><button onclick="speak('Trousers')">🔊</button></td></tr>
+<tr><td class="en">Dress</td><td class="ar">فستان</td><td><button onclick="speak('Dress')">🔊</button></td></tr>
+<tr><td class="en">Skirt</td><td class="ar">تنورة</td><td><button onclick="speak('Skirt')">🔊</button></td></tr>
+<tr><td class="en">Shoes</td><td class="ar">أحذية</td><td><button onclick="speak('Shoes')">🔊</button></td></tr>
+<tr><td class="en">Hat</td><td class="ar">قبعة</td><td><button onclick="speak('Hat')">🔊</button></td></tr>
+<tr><td class="en">Jacket</td><td class="ar">جاكيت</td><td><button onclick="speak('Jacket')">🔊</button></td></tr>
+<tr><td class="en">Coat</td><td class="ar">معطف</td><td><button onclick="speak('Coat')">🔊</button></td></tr>
+<tr><td class="en">Socks</td><td class="ar">جوارب</td><td><button onclick="speak('Socks')">🔊</button></td></tr>
+<tr><td class="en">Gloves</td><td class="ar">قفازات</td><td><button onclick="speak('Gloves')">🔊</button></td></tr>
+</table></div>
+</section>
+<section class="group">
+  <h2 class="group-title">Jobs 👩‍💼</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>English</th><th>العربية</th><th>Play</th></tr></thead>
+<tr><td class="en">Teacher</td><td class="ar">معلّم</td><td><button onclick="speak('Teacher')">🔊</button></td></tr>
+<tr><td class="en">Engineer</td><td class="ar">مهندس</td><td><button onclick="speak('Engineer')">🔊</button></td></tr>
+<tr><td class="en">Doctor</td><td class="ar">طبيب</td><td><button onclick="speak('Doctor')">🔊</button></td></tr>
+<tr><td class="en">Nurse</td><td class="ar">ممرض</td><td><button onclick="speak('Nurse')">🔊</button></td></tr>
+<tr><td class="en">Farmer</td><td class="ar">مزارع</td><td><button onclick="speak('Farmer')">🔊</button></td></tr>
+<tr><td class="en">Driver</td><td class="ar">سائق</td><td><button onclick="speak('Driver')">🔊</button></td></tr>
+<tr><td class="en">Chef</td><td class="ar">طباخ</td><td><button onclick="speak('Chef')">🔊</button></td></tr>
+<tr><td class="en">Police officer</td><td class="ar">شرطي</td><td><button onclick="speak('Police officer')">🔊</button></td></tr>
+<tr><td class="en">Soldier</td><td class="ar">جندي</td><td><button onclick="speak('Soldier')">🔊</button></td></tr>
+<tr><td class="en">Pilot</td><td class="ar">طيار</td><td><button onclick="speak('Pilot')">🔊</button></td></tr>
+</table></div>
+</section>
+<section class="group">
+  <h2 class="group-title">House 🏠</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>English</th><th>العربية</th><th>Play</th></tr></thead>
+<tr><td class="en">Roof</td><td class="ar">سقف</td><td><button onclick="speak('Roof')">🔊</button></td></tr>
+<tr><td class="en">Wall</td><td class="ar">جدار</td><td><button onclick="speak('Wall')">🔊</button></td></tr>
+<tr><td class="en">Window</td><td class="ar">نافذة</td><td><button onclick="speak('Window')">🔊</button></td></tr>
+<tr><td class="en">Door</td><td class="ar">باب</td><td><button onclick="speak('Door')">🔊</button></td></tr>
+<tr><td class="en">Floor</td><td class="ar">أرضية</td><td><button onclick="speak('Floor')">🔊</button></td></tr>
+<tr><td class="en">Stairs</td><td class="ar">درج</td><td><button onclick="speak('Stairs')">🔊</button></td></tr>
+<tr><td class="en">Kitchen</td><td class="ar">مطبخ</td><td><button onclick="speak('Kitchen')">🔊</button></td></tr>
+<tr><td class="en">Bathroom</td><td class="ar">حمام</td><td><button onclick="speak('Bathroom')">🔊</button></td></tr>
+<tr><td class="en">Bedroom</td><td class="ar">غرفة نوم</td><td><button onclick="speak('Bedroom')">🔊</button></td></tr>
+<tr><td class="en">Living room</td><td class="ar">غرفة جلوس</td><td><button onclick="speak('Living room')">🔊</button></td></tr>
+</table></div>
+</section>
+<section class="group">
+  <h2 class="group-title">Animals 🐾</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>English</th><th>العربية</th><th>Play</th></tr></thead>
+<tr><td class="en">Dog</td><td class="ar">كلب</td><td><button onclick="speak('Dog')">🔊</button></td></tr>
+<tr><td class="en">Cat</td><td class="ar">قطة</td><td><button onclick="speak('Cat')">🔊</button></td></tr>
+<tr><td class="en">Bird</td><td class="ar">طائر</td><td><button onclick="speak('Bird')">🔊</button></td></tr>
+<tr><td class="en">Horse</td><td class="ar">حصان</td><td><button onclick="speak('Horse')">🔊</button></td></tr>
+<tr><td class="en">Cow</td><td class="ar">بقرة</td><td><button onclick="speak('Cow')">🔊</button></td></tr>
+<tr><td class="en">Sheep</td><td class="ar">خروف</td><td><button onclick="speak('Sheep')">🔊</button></td></tr>
+<tr><td class="en">Goat</td><td class="ar">ماعز</td><td><button onclick="speak('Goat')">🔊</button></td></tr>
+<tr><td class="en">Camel</td><td class="ar">جمل</td><td><button onclick="speak('Camel')">🔊</button></td></tr>
+<tr><td class="en">Lion</td><td class="ar">أسد</td><td><button onclick="speak('Lion')">🔊</button></td></tr>
+<tr><td class="en">Elephant</td><td class="ar">فيل</td><td><button onclick="speak('Elephant')">🔊</button></td></tr>
+</table></div>
+</section>
+<section class="group">
+  <h2 class="group-title">Shapes 🔺</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>English</th><th>العربية</th><th>Play</th></tr></thead>
+<tr><td class="en">Circle</td><td class="ar">دائرة</td><td><button onclick="speak('Circle')">🔊</button></td></tr>
+<tr><td class="en">Square</td><td class="ar">مربع</td><td><button onclick="speak('Square')">🔊</button></td></tr>
+<tr><td class="en">Rectangle</td><td class="ar">مستطيل</td><td><button onclick="speak('Rectangle')">🔊</button></td></tr>
+<tr><td class="en">Triangle</td><td class="ar">مثلث</td><td><button onclick="speak('Triangle')">🔊</button></td></tr>
+<tr><td class="en">Oval</td><td class="ar">بيضوي</td><td><button onclick="speak('Oval')">🔊</button></td></tr>
+<tr><td class="en">Diamond</td><td class="ar">معين</td><td><button onclick="speak('Diamond')">🔊</button></td></tr>
+<tr><td class="en">Star</td><td class="ar">نجمة</td><td><button onclick="speak('Star')">🔊</button></td></tr>
+<tr><td class="en">Heart</td><td class="ar">قلب</td><td><button onclick="speak('Heart')">🔊</button></td></tr>
+<tr><td class="en">Arrow</td><td class="ar">سهم</td><td><button onclick="speak('Arrow')">🔊</button></td></tr>
+<tr><td class="en">Line</td><td class="ar">خط</td><td><button onclick="speak('Line')">🔊</button></td></tr>
+</table></div>
+</section>
+<section class="group">
+  <h2 class="group-title">Furniture 🛋️</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>English</th><th>العربية</th><th>Play</th></tr></thead>
+<tr><td class="en">Table</td><td class="ar">طاولة</td><td><button onclick="speak('Table')">🔊</button></td></tr>
+<tr><td class="en">Chair</td><td class="ar">كرسي</td><td><button onclick="speak('Chair')">🔊</button></td></tr>
+<tr><td class="en">Sofa</td><td class="ar">أريكة</td><td><button onclick="speak('Sofa')">🔊</button></td></tr>
+<tr><td class="en">Bed</td><td class="ar">سرير</td><td><button onclick="speak('Bed')">🔊</button></td></tr>
+<tr><td class="en">Cupboard</td><td class="ar">خزانة</td><td><button onclick="speak('Cupboard')">🔊</button></td></tr>
+<tr><td class="en">Shelf</td><td class="ar">رف</td><td><button onclick="speak('Shelf')">🔊</button></td></tr>
+<tr><td class="en">Desk</td><td class="ar">مكتب</td><td><button onclick="speak('Desk')">🔊</button></td></tr>
+<tr><td class="en">Mirror</td><td class="ar">مرآة</td><td><button onclick="speak('Mirror')">🔊</button></td></tr>
+<tr><td class="en">Carpet</td><td class="ar">سجادة</td><td><button onclick="speak('Carpet')">🔊</button></td></tr>
+<tr><td class="en">Lamp</td><td class="ar">مصباح</td><td><button onclick="speak('Lamp')">🔊</button></td></tr>
+</table></div>
+</section>
+<section class="group">
+  <h2 class="group-title">Sports ⚽</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>English</th><th>العربية</th><th>Play</th></tr></thead>
+<tr><td class="en">Football</td><td class="ar">كرة القدم</td><td><button onclick="speak('Football')">🔊</button></td></tr>
+<tr><td class="en">Basketball</td><td class="ar">كرة السلة</td><td><button onclick="speak('Basketball')">🔊</button></td></tr>
+<tr><td class="en">Tennis</td><td class="ar">تنس</td><td><button onclick="speak('Tennis')">🔊</button></td></tr>
+<tr><td class="en">Volleyball</td><td class="ar">كرة الطائرة</td><td><button onclick="speak('Volleyball')">🔊</button></td></tr>
+<tr><td class="en">Golf</td><td class="ar">غولف</td><td><button onclick="speak('Golf')">🔊</button></td></tr>
+<tr><td class="en">Swimming</td><td class="ar">سباحة</td><td><button onclick="speak('Swimming')">🔊</button></td></tr>
+<tr><td class="en">Running</td><td class="ar">جري</td><td><button onclick="speak('Running')">🔊</button></td></tr>
+<tr><td class="en">Cycling</td><td class="ar">ركوب الدراجات</td><td><button onclick="speak('Cycling')">🔊</button></td></tr>
+<tr><td class="en">Boxing</td><td class="ar">ملاكمة</td><td><button onclick="speak('Boxing')">🔊</button></td></tr>
+<tr><td class="en">Gymnastics</td><td class="ar">جمباز</td><td><button onclick="speak('Gymnastics')">🔊</button></td></tr>
+</table></div>
+</section>
+<section class="group">
+  <h2 class="group-title">Numbers 🔢</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>English</th><th>العربية</th><th>Play</th></tr></thead>
+<tr><td class="en">One</td><td class="ar">واحد</td><td><button onclick="speak('One')">🔊</button></td></tr>
+<tr><td class="en">Two</td><td class="ar">اثنان</td><td><button onclick="speak('Two')">🔊</button></td></tr>
+<tr><td class="en">Three</td><td class="ar">ثلاثة</td><td><button onclick="speak('Three')">🔊</button></td></tr>
+<tr><td class="en">Four</td><td class="ar">أربعة</td><td><button onclick="speak('Four')">🔊</button></td></tr>
+<tr><td class="en">Five</td><td class="ar">خمسة</td><td><button onclick="speak('Five')">🔊</button></td></tr>
+<tr><td class="en">Six</td><td class="ar">ستة</td><td><button onclick="speak('Six')">🔊</button></td></tr>
+<tr><td class="en">Seven</td><td class="ar">سبعة</td><td><button onclick="speak('Seven')">🔊</button></td></tr>
+<tr><td class="en">Eight</td><td class="ar">ثمانية</td><td><button onclick="speak('Eight')">🔊</button></td></tr>
+<tr><td class="en">Nine</td><td class="ar">تسعة</td><td><button onclick="speak('Nine')">🔊</button></td></tr>
+<tr><td class="en">Ten</td><td class="ar">عشرة</td><td><button onclick="speak('Ten')">🔊</button></td></tr>
+</table></div>
+</section>
+<section class="group">
+  <h2 class="group-title">Kitchen 🍴</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>English</th><th>العربية</th><th>Play</th></tr></thead>
+<tr><td class="en">Plate</td><td class="ar">طبق</td><td><button onclick="speak('Plate')">🔊</button></td></tr>
+<tr><td class="en">Cup</td><td class="ar">كوب</td><td><button onclick="speak('Cup')">🔊</button></td></tr>
+<tr><td class="en">Fork</td><td class="ar">شوكة</td><td><button onclick="speak('Fork')">🔊</button></td></tr>
+<tr><td class="en">Spoon</td><td class="ar">ملعقة</td><td><button onclick="speak('Spoon')">🔊</button></td></tr>
+<tr><td class="en">Knife</td><td class="ar">سكين</td><td><button onclick="speak('Knife')">🔊</button></td></tr>
+<tr><td class="en">Pan</td><td class="ar">مقلاة</td><td><button onclick="speak('Pan')">🔊</button></td></tr>
+<tr><td class="en">Pot</td><td class="ar">قدر</td><td><button onclick="speak('Pot')">🔊</button></td></tr>
+<tr><td class="en">Fridge</td><td class="ar">ثلاجة</td><td><button onclick="speak('Fridge')">🔊</button></td></tr>
+<tr><td class="en">Oven</td><td class="ar">فرن</td><td><button onclick="speak('Oven')">🔊</button></td></tr>
+<tr><td class="en">Microwave</td><td class="ar">ميكروويف</td><td><button onclick="speak('Microwave')">🔊</button></td></tr>
+</table></div>
+</section>
+<section class="group">
+  <h2 class="group-title">Drinks 🥤</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>English</th><th>العربية</th><th>Play</th></tr></thead>
+<tr><td class="en">Juice</td><td class="ar">عصير</td><td><button onclick="speak('Juice')">🔊</button></td></tr>
+<tr><td class="en">Tea</td><td class="ar">شاي</td><td><button onclick="speak('Tea')">🔊</button></td></tr>
+<tr><td class="en">Coffee</td><td class="ar">قهوة</td><td><button onclick="speak('Coffee')">🔊</button></td></tr>
+<tr><td class="en">Water</td><td class="ar">ماء</td><td><button onclick="speak('Water')">🔊</button></td></tr>
+<tr><td class="en">Milk</td><td class="ar">حليب</td><td><button onclick="speak('Milk')">🔊</button></td></tr>
+<tr><td class="en">Soda</td><td class="ar">مشروب غازي</td><td><button onclick="speak('Soda')">🔊</button></td></tr>
+<tr><td class="en">Smoothie</td><td class="ar">سموذي</td><td><button onclick="speak('Smoothie')">🔊</button></td></tr>
+<tr><td class="en">Lemonade</td><td class="ar">ليمونادة</td><td><button onclick="speak('Lemonade')">🔊</button></td></tr>
+<tr><td class="en">Hot chocolate</td><td class="ar">شوكولاتة ساخنة</td><td><button onclick="speak('Hot chocolate')">🔊</button></td></tr>
+<tr><td class="en">Energy drink</td><td class="ar">مشروب طاقة</td><td><button onclick="speak('Energy drink')">🔊</button></td></tr>
+</table></div>
+</section>
+<section class="group">
+  <h2 class="group-title">Feelings 💖</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>English</th><th>العربية</th><th>Play</th></tr></thead>
+<tr><td class="en">Tired</td><td class="ar">متعب</td><td><button onclick="speak('Tired')">🔊</button></td></tr>
+<tr><td class="en">Hungry</td><td class="ar">جائع</td><td><button onclick="speak('Hungry')">🔊</button></td></tr>
+<tr><td class="en">Thirsty</td><td class="ar">عطشان</td><td><button onclick="speak('Thirsty')">🔊</button></td></tr>
+<tr><td class="en">Sleepy</td><td class="ar">نعسان</td><td><button onclick="speak('Sleepy')">🔊</button></td></tr>
+<tr><td class="en">Bored</td><td class="ar">ممل</td><td><button onclick="speak('Bored')">🔊</button></td></tr>
+<tr><td class="en">Relaxed</td><td class="ar">مسترخي</td><td><button onclick="speak('Relaxed')">🔊</button></td></tr>
+<tr><td class="en">Busy</td><td class="ar">مشغول</td><td><button onclick="speak('Busy')">🔊</button></td></tr>
+<tr><td class="en">Free</td><td class="ar">فارغ</td><td><button onclick="speak('Free')">🔊</button></td></tr>
+<tr><td class="en">Lucky</td><td class="ar">محظوظ</td><td><button onclick="speak('Lucky')">🔊</button></td></tr>
+<tr><td class="en">Unlucky</td><td class="ar">غير محظوظ</td><td><button onclick="speak('Unlucky')">🔊</button></td></tr>
+</table></div>
+</section>
+<section class="group">
+  <h2 class="group-title">Tools 🔧</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>English</th><th>العربية</th><th>Play</th></tr></thead>
+<tr><td class="en">Hammer</td><td class="ar">مطرقة</td><td><button onclick="speak('Hammer')">🔊</button></td></tr>
+<tr><td class="en">Screwdriver</td><td class="ar">مفك</td><td><button onclick="speak('Screwdriver')">🔊</button></td></tr>
+<tr><td class="en">Wrench</td><td class="ar">مفتاح صواميل</td><td><button onclick="speak('Wrench')">🔊</button></td></tr>
+<tr><td class="en">Pliers</td><td class="ar">كماشة</td><td><button onclick="speak('Pliers')">🔊</button></td></tr>
+<tr><td class="en">Saw</td><td class="ar">منشار</td><td><button onclick="speak('Saw')">🔊</button></td></tr>
+<tr><td class="en">Drill</td><td class="ar">دريل</td><td><button onclick="speak('Drill')">🔊</button></td></tr>
+<tr><td class="en">Tape</td><td class="ar">شريط لاصق</td><td><button onclick="speak('Tape')">🔊</button></td></tr>
+<tr><td class="en">Glue</td><td class="ar">صمغ</td><td><button onclick="speak('Glue')">🔊</button></td></tr>
+<tr><td class="en">Nail</td><td class="ar">مسمار</td><td><button onclick="speak('Nail')">🔊</button></td></tr>
+<tr><td class="en">Screw</td><td class="ar">برغي</td><td><button onclick="speak('Screw')">🔊</button></td></tr>
+</table></div>
+</section>
+<section class="group">
+  <h2 class="group-title">Transport (More) 🚉</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>English</th><th>العربية</th><th>Play</th></tr></thead>
+<tr><td class="en">Highway</td><td class="ar">طريق سريع</td><td><button onclick="speak('Highway')">🔊</button></td></tr>
+<tr><td class="en">Bridge</td><td class="ar">جسر</td><td><button onclick="speak('Bridge')">🔊</button></td></tr>
+<tr><td class="en">Tunnel</td><td class="ar">نفق</td><td><button onclick="speak('Tunnel')">🔊</button></td></tr>
+<tr><td class="en">Station</td><td class="ar">محطة</td><td><button onclick="speak('Station')">🔊</button></td></tr>
+<tr><td class="en">Harbor</td><td class="ar">ميناء</td><td><button onclick="speak('Harbor')">🔊</button></td></tr>
+<tr><td class="en">Port</td><td class="ar">ميناء بحري</td><td><button onclick="speak('Port')">🔊</button></td></tr>
+<tr><td class="en">Runway</td><td class="ar">مدرج طائرات</td><td><button onclick="speak('Runway')">🔊</button></td></tr>
+<tr><td class="en">Traffic light</td><td class="ar">إشارة مرور</td><td><button onclick="speak('Traffic light')">🔊</button></td></tr>
+<tr><td class="en">Crosswalk</td><td class="ar">ممر مشاة</td><td><button onclick="speak('Crosswalk')">🔊</button></td></tr>
+<tr><td class="en">Parking</td><td class="ar">موقف سيارات</td><td><button onclick="speak('Parking')">🔊</button></td></tr>
+</table></div>
+</section>
+<section class="group">
+  <h2 class="group-title">Countries 🌍</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>English</th><th>العربية</th><th>Play</th></tr></thead>
+<tr><td class="en">Saudi Arabia</td><td class="ar">السعودية</td><td><button onclick="speak('Saudi Arabia')">🔊</button></td></tr>
+<tr><td class="en">Egypt</td><td class="ar">مصر</td><td><button onclick="speak('Egypt')">🔊</button></td></tr>
+<tr><td class="en">United States</td><td class="ar">الولايات المتحدة</td><td><button onclick="speak('United States')">🔊</button></td></tr>
+<tr><td class="en">United Kingdom</td><td class="ar">بريطانيا</td><td><button onclick="speak('United Kingdom')">🔊</button></td></tr>
+<tr><td class="en">France</td><td class="ar">فرنسا</td><td><button onclick="speak('France')">🔊</button></td></tr>
+<tr><td class="en">Germany</td><td class="ar">ألمانيا</td><td><button onclick="speak('Germany')">🔊</button></td></tr>
+<tr><td class="en">India</td><td class="ar">الهند</td><td><button onclick="speak('India')">🔊</button></td></tr>
+<tr><td class="en">China</td><td class="ar">الصين</td><td><button onclick="speak('China')">🔊</button></td></tr>
+<tr><td class="en">Japan</td><td class="ar">اليابان</td><td><button onclick="speak('Japan')">🔊</button></td></tr>
+<tr><td class="en">Brazil</td><td class="ar">البرازيل</td><td><button onclick="speak('Brazil')">🔊</button></td></tr>
+</table></div>
+</section>
+<section class="group">
+  <h2 class="group-title">Opposites (1) 🔄</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>English</th><th>العربية</th><th>Play</th></tr></thead>
+<tr><td class="en">Hot</td><td class="ar">حار</td><td><button onclick="speak('Hot')">🔊</button></td></tr>
+<tr><td class="en">Cold</td><td class="ar">بارد</td><td><button onclick="speak('Cold')">🔊</button></td></tr>
+<tr><td class="en">Big</td><td class="ar">كبير</td><td><button onclick="speak('Big')">🔊</button></td></tr>
+<tr><td class="en">Small</td><td class="ar">صغير</td><td><button onclick="speak('Small')">🔊</button></td></tr>
+<tr><td class="en">Fast</td><td class="ar">سريع</td><td><button onclick="speak('Fast')">🔊</button></td></tr>
+<tr><td class="en">Slow</td><td class="ar">بطيء</td><td><button onclick="speak('Slow')">🔊</button></td></tr>
+<tr><td class="en">Near</td><td class="ar">قريب</td><td><button onclick="speak('Near')">🔊</button></td></tr>
+<tr><td class="en">Far</td><td class="ar">بعيد</td><td><button onclick="speak('Far')">🔊</button></td></tr>
+<tr><td class="en">Strong</td><td class="ar">قوي</td><td><button onclick="speak('Strong')">🔊</button></td></tr>
+<tr><td class="en">Weak</td><td class="ar">ضعيف</td><td><button onclick="speak('Weak')">🔊</button></td></tr>
+</table></div>
+</section>
+<section class="group">
+  <h2 class="group-title">Opposites (2) 🔄</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>English</th><th>العربية</th><th>Play</th></tr></thead>
+<tr><td class="en">Rich</td><td class="ar">غني</td><td><button onclick="speak('Rich')">🔊</button></td></tr>
+<tr><td class="en">Poor</td><td class="ar">فقير</td><td><button onclick="speak('Poor')">🔊</button></td></tr>
+<tr><td class="en">Light</td><td class="ar">خفيف</td><td><button onclick="speak('Light')">🔊</button></td></tr>
+<tr><td class="en">Heavy</td><td class="ar">ثقيل</td><td><button onclick="speak('Heavy')">🔊</button></td></tr>
+<tr><td class="en">Clean</td><td class="ar">نظيف</td><td><button onclick="speak('Clean')">🔊</button></td></tr>
+<tr><td class="en">Dirty</td><td class="ar">متسخ</td><td><button onclick="speak('Dirty')">🔊</button></td></tr>
+<tr><td class="en">Empty</td><td class="ar">فارغ</td><td><button onclick="speak('Empty')">🔊</button></td></tr>
+<tr><td class="en">Full</td><td class="ar">ممتلئ</td><td><button onclick="speak('Full')">🔊</button></td></tr>
+<tr><td class="en">Safe</td><td class="ar">آمن</td><td><button onclick="speak('Safe')">🔊</button></td></tr>
+<tr><td class="en">Dangerous</td><td class="ar">خطير</td><td><button onclick="speak('Dangerous')">🔊</button></td></tr>
+</table></div>
+</section>
+<section class="group">
+  <h2 class="group-title">School (More) 📘</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>English</th><th>العربية</th><th>Play</th></tr></thead>
+<tr><td class="en">Subject</td><td class="ar">مادة</td><td><button onclick="speak('Subject')">🔊</button></td></tr>
+<tr><td class="en">Science</td><td class="ar">علوم</td><td><button onclick="speak('Science')">🔊</button></td></tr>
+<tr><td class="en">Math</td><td class="ar">رياضيات</td><td><button onclick="speak('Math')">🔊</button></td></tr>
+<tr><td class="en">History</td><td class="ar">تاريخ</td><td><button onclick="speak('History')">🔊</button></td></tr>
+<tr><td class="en">Geography</td><td class="ar">جغرافيا</td><td><button onclick="speak('Geography')">🔊</button></td></tr>
+<tr><td class="en">Biology</td><td class="ar">أحياء</td><td><button onclick="speak('Biology')">🔊</button></td></tr>
+<tr><td class="en">Physics</td><td class="ar">فيزياء</td><td><button onclick="speak('Physics')">🔊</button></td></tr>
+<tr><td class="en">Chemistry</td><td class="ar">كيمياء</td><td><button onclick="speak('Chemistry')">🔊</button></td></tr>
+<tr><td class="en">Teacher</td><td class="ar">معلّم</td><td><button onclick="speak('Teacher')">🔊</button></td></tr>
+<tr><td class="en">Exam</td><td class="ar">اختبار</td><td><button onclick="speak('Exam')">🔊</button></td></tr>
+</table></div>
+</section>
+<section class="group">
+  <h2 class="group-title">Verbs (More) ⚡</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>English</th><th>العربية</th><th>Play</th></tr></thead>
+<tr><td class="en">Understand</td><td class="ar">يفهم</td><td><button onclick="speak('Understand')">🔊</button></td></tr>
+<tr><td class="en">Remember</td><td class="ar">يتذكر</td><td><button onclick="speak('Remember')">🔊</button></td></tr>
+<tr><td class="en">Forget</td><td class="ar">ينسى</td><td><button onclick="speak('Forget')">🔊</button></td></tr>
+<tr><td class="en">Write</td><td class="ar">يكتب</td><td><button onclick="speak('Write')">🔊</button></td></tr>
+<tr><td class="en">Read</td><td class="ar">يقرأ</td><td><button onclick="speak('Read')">🔊</button></td></tr>
+<tr><td class="en">Speak</td><td class="ar">يتحدث</td><td><button onclick="speak('Speak')">🔊</button></td></tr>
+<tr><td class="en">Listen</td><td class="ar">يستمع</td><td><button onclick="speak('Listen')">🔊</button></td></tr>
+<tr><td class="en">Watch</td><td class="ar">يشاهد</td><td><button onclick="speak('Watch')">🔊</button></td></tr>
+<tr><td class="en">Play</td><td class="ar">يلعب</td><td><button onclick="speak('Play')">🔊</button></td></tr>
+<tr><td class="en">Work</td><td class="ar">يعمل</td><td><button onclick="speak('Work')">🔊</button></td></tr>
+</table></div>
+</section>
+<section class="group">
+  <h2 class="group-title">Fruits 🍎</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>English</th><th>العربية</th><th>Play</th></tr></thead>
+<tr><td class="en">Apple</td><td class="ar">تفاح</td><td><button onclick="speak('Apple')">🔊</button></td></tr>
+<tr><td class="en">Banana</td><td class="ar">موز</td><td><button onclick="speak('Banana')">🔊</button></td></tr>
+<tr><td class="en">Grapes</td><td class="ar">عنب</td><td><button onclick="speak('Grapes')">🔊</button></td></tr>
+<tr><td class="en">Mango</td><td class="ar">مانجو</td><td><button onclick="speak('Mango')">🔊</button></td></tr>
+<tr><td class="en">Peach</td><td class="ar">خوخ</td><td><button onclick="speak('Peach')">🔊</button></td></tr>
+<tr><td class="en">Pear</td><td class="ar">كمثرى</td><td><button onclick="speak('Pear')">🔊</button></td></tr>
+<tr><td class="en">Pineapple</td><td class="ar">أناناس</td><td><button onclick="speak('Pineapple')">🔊</button></td></tr>
+<tr><td class="en">Strawberry</td><td class="ar">فراولة</td><td><button onclick="speak('Strawberry')">🔊</button></td></tr>
+<tr><td class="en">Watermelon</td><td class="ar">بطيخ</td><td><button onclick="speak('Watermelon')">🔊</button></td></tr>
+<tr><td class="en">Kiwi</td><td class="ar">كيوي</td><td><button onclick="speak('Kiwi')">🔊</button></td></tr>
+</table></div>
+</section>
+<section class="group">
+  <h2 class="group-title">Vegetables 🥦</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>English</th><th>العربية</th><th>Play</th></tr></thead>
+<tr><td class="en">Carrot</td><td class="ar">جزر</td><td><button onclick="speak('Carrot')">🔊</button></td></tr>
+<tr><td class="en">Potato</td><td class="ar">بطاطس</td><td><button onclick="speak('Potato')">🔊</button></td></tr>
+<tr><td class="en">Tomato</td><td class="ar">طماطم</td><td><button onclick="speak('Tomato')">🔊</button></td></tr>
+<tr><td class="en">Onion</td><td class="ar">بصل</td><td><button onclick="speak('Onion')">🔊</button></td></tr>
+<tr><td class="en">Garlic</td><td class="ar">ثوم</td><td><button onclick="speak('Garlic')">🔊</button></td></tr>
+<tr><td class="en">Cabbage</td><td class="ar">كرنب</td><td><button onclick="speak('Cabbage')">🔊</button></td></tr>
+<tr><td class="en">Pepper</td><td class="ar">فلفل</td><td><button onclick="speak('Pepper')">🔊</button></td></tr>
+<tr><td class="en">Corn</td><td class="ar">ذرة</td><td><button onclick="speak('Corn')">🔊</button></td></tr>
+<tr><td class="en">Eggplant</td><td class="ar">باذنجان</td><td><button onclick="speak('Eggplant')">🔊</button></td></tr>
+<tr><td class="en">Spinach</td><td class="ar">سبانخ</td><td><button onclick="speak('Spinach')">🔊</button></td></tr>
+</table></div>
+</section>
+<section class="group">
+  <h2 class="group-title">Animals (More) 🐒</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>English</th><th>العربية</th><th>Play</th></tr></thead>
+<tr><td class="en">Monkey</td><td class="ar">قرد</td><td><button onclick="speak('Monkey')">🔊</button></td></tr>
+<tr><td class="en">Tiger</td><td class="ar">نمر</td><td><button onclick="speak('Tiger')">🔊</button></td></tr>
+<tr><td class="en">Bear</td><td class="ar">دب</td><td><button onclick="speak('Bear')">🔊</button></td></tr>
+<tr><td class="en">Wolf</td><td class="ar">ذئب</td><td><button onclick="speak('Wolf')">🔊</button></td></tr>
+<tr><td class="en">Fox</td><td class="ar">ثعلب</td><td><button onclick="speak('Fox')">🔊</button></td></tr>
+<tr><td class="en">Rabbit</td><td class="ar">أرنب</td><td><button onclick="speak('Rabbit')">🔊</button></td></tr>
+<tr><td class="en">Duck</td><td class="ar">بطة</td><td><button onclick="speak('Duck')">🔊</button></td></tr>
+<tr><td class="en">Eagle</td><td class="ar">نسر</td><td><button onclick="speak('Eagle')">🔊</button></td></tr>
+<tr><td class="en">Fish</td><td class="ar">سمكة</td><td><button onclick="speak('Fish')">🔊</button></td></tr>
+<tr><td class="en">Shark</td><td class="ar">قرش</td><td><button onclick="speak('Shark')">🔊</button></td></tr>
+</table></div>
+</section>
+<section class="group">
+  <h2 class="group-title">Places 🌆</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>English</th><th>العربية</th><th>Play</th></tr></thead>
+<tr><td class="en">School</td><td class="ar">مدرسة</td><td><button onclick="speak('School')">🔊</button></td></tr>
+<tr><td class="en">Library</td><td class="ar">مكتبة</td><td><button onclick="speak('Library')">🔊</button></td></tr>
+<tr><td class="en">Market</td><td class="ar">سوق</td><td><button onclick="speak('Market')">🔊</button></td></tr>
+<tr><td class="en">Hospital</td><td class="ar">مستشفى</td><td><button onclick="speak('Hospital')">🔊</button></td></tr>
+<tr><td class="en">Park</td><td class="ar">حديقة</td><td><button onclick="speak('Park')">🔊</button></td></tr>
+<tr><td class="en">Mosque</td><td class="ar">مسجد</td><td><button onclick="speak('Mosque')">🔊</button></td></tr>
+<tr><td class="en">Airport</td><td class="ar">مطار</td><td><button onclick="speak('Airport')">🔊</button></td></tr>
+<tr><td class="en">Restaurant</td><td class="ar">مطعم</td><td><button onclick="speak('Restaurant')">🔊</button></td></tr>
+<tr><td class="en">Hotel</td><td class="ar">فندق</td><td><button onclick="speak('Hotel')">🔊</button></td></tr>
+<tr><td class="en">Cinema</td><td class="ar">سينما</td><td><button onclick="speak('Cinema')">🔊</button></td></tr>
+</table></div>
+</section>
+<section class="group">
+  <h2 class="group-title">Feelings (Advanced) 😍</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>English</th><th>العربية</th><th>Play</th></tr></thead>
+<tr><td class="en">Grateful</td><td class="ar">ممتن</td><td><button onclick="speak('Grateful')">🔊</button></td></tr>
+<tr><td class="en">Confused</td><td class="ar">مشوش</td><td><button onclick="speak('Confused')">🔊</button></td></tr>
+<tr><td class="en">Hopeful</td><td class="ar">مليء بالأمل</td><td><button onclick="speak('Hopeful')">🔊</button></td></tr>
+<tr><td class="en">Hopeless</td><td class="ar">فاقد الأمل</td><td><button onclick="speak('Hopeless')">🔊</button></td></tr>
+<tr><td class="en">Relaxed</td><td class="ar">مسترخي</td><td><button onclick="speak('Relaxed')">🔊</button></td></tr>
+<tr><td class="en">Stressed</td><td class="ar">مضغوط</td><td><button onclick="speak('Stressed')">🔊</button></td></tr>
+<tr><td class="en">Curious</td><td class="ar">فضولي</td><td><button onclick="speak('Curious')">🔊</button></td></tr>
+<tr><td class="en">Shy</td><td class="ar">خجول</td><td><button onclick="speak('Shy')">🔊</button></td></tr>
+<tr><td class="en">Calm</td><td class="ar">هادئ</td><td><button onclick="speak('Calm')">🔊</button></td></tr>
+<tr><td class="en">Nervous</td><td class="ar">متوتر</td><td><button onclick="speak('Nervous')">🔊</button></td></tr>
+</table></div>
+</section>
+<section class="group">
+  <h2 class="group-title">Actions 🔥</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>English</th><th>العربية</th><th>Play</th></tr></thead>
+<tr><td class="en">Run</td><td class="ar">يجري</td><td><button onclick="speak('Run')">🔊</button></td></tr>
+<tr><td class="en">Jump</td><td class="ar">يقفز</td><td><button onclick="speak('Jump')">🔊</button></td></tr>
+<tr><td class="en">Sit</td><td class="ar">يجلس</td><td><button onclick="speak('Sit')">🔊</button></td></tr>
+<tr><td class="en">Stand</td><td class="ar">يقف</td><td><button onclick="speak('Stand')">🔊</button></td></tr>
+<tr><td class="en">Open</td><td class="ar">يفتح</td><td><button onclick="speak('Open')">🔊</button></td></tr>
+<tr><td class="en">Close</td><td class="ar">يغلق</td><td><button onclick="speak('Close')">🔊</button></td></tr>
+<tr><td class="en">Eat</td><td class="ar">يأكل</td><td><button onclick="speak('Eat')">🔊</button></td></tr>
+<tr><td class="en">Drink</td><td class="ar">يشرب</td><td><button onclick="speak('Drink')">🔊</button></td></tr>
+<tr><td class="en">Sleep</td><td class="ar">ينام</td><td><button onclick="speak('Sleep')">🔊</button></td></tr>
+<tr><td class="en">Wake up</td><td class="ar">يستيقظ</td><td><button onclick="speak('Wake up')">🔊</button></td></tr>
+</table></div>
+</section>
+<section class="group">
+  <h2 class="group-title">Feelings (More) 💭</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>English</th><th>العربية</th><th>Play</th></tr></thead>
+<tr><td class="en">Happy</td><td class="ar">سعيد</td><td><button onclick="speak('Happy')">🔊</button></td></tr>
+<tr><td class="en">Sad</td><td class="ar">حزين</td><td><button onclick="speak('Sad')">🔊</button></td></tr>
+<tr><td class="en">Angry</td><td class="ar">غاضب</td><td><button onclick="speak('Angry')">🔊</button></td></tr>
+<tr><td class="en">Calm</td><td class="ar">هادئ</td><td><button onclick="speak('Calm')">🔊</button></td></tr>
+<tr><td class="en">Scared</td><td class="ar">خائف</td><td><button onclick="speak('Scared')">🔊</button></td></tr>
+<tr><td class="en">Excited</td><td class="ar">متحمس</td><td><button onclick="speak('Excited')">🔊</button></td></tr>
+<tr><td class="en">Lonely</td><td class="ar">وحيد</td><td><button onclick="speak('Lonely')">🔊</button></td></tr>
+<tr><td class="en">Confident</td><td class="ar">واثق</td><td><button onclick="speak('Confident')">🔊</button></td></tr>
+<tr><td class="en">Shy</td><td class="ar">خجول</td><td><button onclick="speak('Shy')">🔊</button></td></tr>
+<tr><td class="en">Proud</td><td class="ar">فخور</td><td><button onclick="speak('Proud')">🔊</button></td></tr>
+</table></div>
+</section>
+<section class="group">
+  <h2 class="group-title">Adjectives (More) 🌟</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>English</th><th>العربية</th><th>Play</th></tr></thead>
+<tr><td class="en">Beautiful</td><td class="ar">جميل</td><td><button onclick="speak('Beautiful')">🔊</button></td></tr>
+<tr><td class="en">Ugly</td><td class="ar">قبيح</td><td><button onclick="speak('Ugly')">🔊</button></td></tr>
+<tr><td class="en">Smart</td><td class="ar">ذكي</td><td><button onclick="speak('Smart')">🔊</button></td></tr>
+<tr><td class="en">Stupid</td><td class="ar">غبي</td><td><button onclick="speak('Stupid')">🔊</button></td></tr>
+<tr><td class="en">Kind</td><td class="ar">طيب</td><td><button onclick="speak('Kind')">🔊</button></td></tr>
+<tr><td class="en">Cruel</td><td class="ar">قاسي</td><td><button onclick="speak('Cruel')">🔊</button></td></tr>
+<tr><td class="en">Brave</td><td class="ar">شجاع</td><td><button onclick="speak('Brave')">🔊</button></td></tr>
+<tr><td class="en">Coward</td><td class="ar">جبان</td><td><button onclick="speak('Coward')">🔊</button></td></tr>
+<tr><td class="en">Generous</td><td class="ar">كريم</td><td><button onclick="speak('Generous')">🔊</button></td></tr>
+<tr><td class="en">Selfish</td><td class="ar">أناني</td><td><button onclick="speak('Selfish')">🔊</button></td></tr>
+</table></div>
+</section>
+<section class="group">
+  <h2 class="group-title">Nature (More) 🌿</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>English</th><th>العربية</th><th>Play</th></tr></thead>
+<tr><td class="en">River</td><td class="ar">نهر</td><td><button onclick="speak('River')">🔊</button></td></tr>
+<tr><td class="en">Sea</td><td class="ar">بحر</td><td><button onclick="speak('Sea')">🔊</button></td></tr>
+<tr><td class="en">Lake</td><td class="ar">بحيرة</td><td><button onclick="speak('Lake')">🔊</button></td></tr>
+<tr><td class="en">Mountain</td><td class="ar">جبل</td><td><button onclick="speak('Mountain')">🔊</button></td></tr>
+<tr><td class="en">Valley</td><td class="ar">وادي</td><td><button onclick="speak('Valley')">🔊</button></td></tr>
+<tr><td class="en">Desert</td><td class="ar">صحراء</td><td><button onclick="speak('Desert')">🔊</button></td></tr>
+<tr><td class="en">Forest</td><td class="ar">غابة</td><td><button onclick="speak('Forest')">🔊</button></td></tr>
+<tr><td class="en">Island</td><td class="ar">جزيرة</td><td><button onclick="speak('Island')">🔊</button></td></tr>
+<tr><td class="en">Ocean</td><td class="ar">محيط</td><td><button onclick="speak('Ocean')">🔊</button></td></tr>
+<tr><td class="en">Beach</td><td class="ar">شاطئ</td><td><button onclick="speak('Beach')">🔊</button></td></tr>
+</table></div>
+</section>
+<section class="group">
+  <h2 class="group-title">School Items ✏️</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>English</th><th>العربية</th><th>Play</th></tr></thead>
+<tr><td class="en">Pencil</td><td class="ar">قلم رصاص</td><td><button onclick="speak('Pencil')">🔊</button></td></tr>
+<tr><td class="en">Eraser</td><td class="ar">ممحاة</td><td><button onclick="speak('Eraser')">🔊</button></td></tr>
+<tr><td class="en">Sharpener</td><td class="ar">مبراة</td><td><button onclick="speak('Sharpener')">🔊</button></td></tr>
+<tr><td class="en">Marker</td><td class="ar">قلم تحديد</td><td><button onclick="speak('Marker')">🔊</button></td></tr>
+<tr><td class="en">Ruler</td><td class="ar">مسطرة</td><td><button onclick="speak('Ruler')">🔊</button></td></tr>
+<tr><td class="en">Paper</td><td class="ar">ورقة</td><td><button onclick="speak('Paper')">🔊</button></td></tr>
+<tr><td class="en">Bag</td><td class="ar">حقيبة</td><td><button onclick="speak('Bag')">🔊</button></td></tr>
+<tr><td class="en">Calculator</td><td class="ar">آلة حاسبة</td><td><button onclick="speak('Calculator')">🔊</button></td></tr>
+<tr><td class="en">Glue</td><td class="ar">صمغ</td><td><button onclick="speak('Glue')">🔊</button></td></tr>
+<tr><td class="en">Scissors</td><td class="ar">مقص</td><td><button onclick="speak('Scissors')">🔊</button></td></tr>
+</table></div>
+</section>
+<section class="group">
+  <h2 class="group-title">Transport (More) 🚀</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>English</th><th>العربية</th><th>Play</th></tr></thead>
+<tr><td class="en">Helicopter</td><td class="ar">هليكوبتر</td><td><button onclick="speak('Helicopter')">🔊</button></td></tr>
+<tr><td class="en">Rocket</td><td class="ar">صاروخ</td><td><button onclick="speak('Rocket')">🔊</button></td></tr>
+<tr><td class="en">Spaceship</td><td class="ar">مركبة فضائية</td><td><button onclick="speak('Spaceship')">🔊</button></td></tr>
+<tr><td class="en">Submarine</td><td class="ar">غواصة</td><td><button onclick="speak('Submarine')">🔊</button></td></tr>
+<tr><td class="en">Cart</td><td class="ar">عربة</td><td><button onclick="speak('Cart')">🔊</button></td></tr>
+<tr><td class="en">Van</td><td class="ar">فان</td><td><button onclick="speak('Van')">🔊</button></td></tr>
+<tr><td class="en">Truck</td><td class="ar">شاحنة</td><td><button onclick="speak('Truck')">🔊</button></td></tr>
+<tr><td class="en">Metro</td><td class="ar">مترو</td><td><button onclick="speak('Metro')">🔊</button></td></tr>
+<tr><td class="en">Taxi</td><td class="ar">تاكسي</td><td><button onclick="speak('Taxi')">🔊</button></td></tr>
+<tr><td class="en">Bus stop</td><td class="ar">موقف باص</td><td><button onclick="speak('Bus stop')">🔊</button></td></tr>
+</table></div>
+</section>
+<section class="group">
+  <h2 class="group-title">Jobs (More) 👔</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>English</th><th>العربية</th><th>Play</th></tr></thead>
+<tr><td class="en">Artist</td><td class="ar">فنان</td><td><button onclick="speak('Artist')">🔊</button></td></tr>
+<tr><td class="en">Writer</td><td class="ar">كاتب</td><td><button onclick="speak('Writer')">🔊</button></td></tr>
+<tr><td class="en">Actor</td><td class="ar">ممثل</td><td><button onclick="speak('Actor')">🔊</button></td></tr>
+<tr><td class="en">Singer</td><td class="ar">مغني</td><td><button onclick="speak('Singer')">🔊</button></td></tr>
+<tr><td class="en">Judge</td><td class="ar">قاضي</td><td><button onclick="speak('Judge')">🔊</button></td></tr>
+<tr><td class="en">Lawyer</td><td class="ar">محامي</td><td><button onclick="speak('Lawyer')">🔊</button></td></tr>
+<tr><td class="en">Nurse</td><td class="ar">ممرضة</td><td><button onclick="speak('Nurse')">🔊</button></td></tr>
+<tr><td class="en">Doctor</td><td class="ar">طبيب</td><td><button onclick="speak('Doctor')">🔊</button></td></tr>
+<tr><td class="en">Scientist</td><td class="ar">عالم</td><td><button onclick="speak('Scientist')">🔊</button></td></tr>
+<tr><td class="en">Dentist</td><td class="ar">طبيب أسنان</td><td><button onclick="speak('Dentist')">🔊</button></td></tr>
+</table></div>
+</section>
+<section class="group">
+  <h2 class="group-title">Food (More) 🍔</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>English</th><th>العربية</th><th>Play</th></tr></thead>
+<tr><td class="en">Rice</td><td class="ar">أرز</td><td><button onclick="speak('Rice')">🔊</button></td></tr>
+<tr><td class="en">Bread</td><td class="ar">خبز</td><td><button onclick="speak('Bread')">🔊</button></td></tr>
+<tr><td class="en">Cheese</td><td class="ar">جبن</td><td><button onclick="speak('Cheese')">🔊</button></td></tr>
+<tr><td class="en">Butter</td><td class="ar">زبدة</td><td><button onclick="speak('Butter')">🔊</button></td></tr>
+<tr><td class="en">Sugar</td><td class="ar">سكر</td><td><button onclick="speak('Sugar')">🔊</button></td></tr>
+<tr><td class="en">Salt</td><td class="ar">ملح</td><td><button onclick="speak('Salt')">🔊</button></td></tr>
+<tr><td class="en">Egg</td><td class="ar">بيضة</td><td><button onclick="speak('Egg')">🔊</button></td></tr>
+<tr><td class="en">Meat</td><td class="ar">لحم</td><td><button onclick="speak('Meat')">🔊</button></td></tr>
+<tr><td class="en">Chicken</td><td class="ar">دجاج</td><td><button onclick="speak('Chicken')">🔊</button></td></tr>
+<tr><td class="en">Fish</td><td class="ar">سمك</td><td><button onclick="speak('Fish')">🔊</button></td></tr>
+</table></div>
+</section>
+<section class="group">
+  <h2 class="group-title">Body (More) 🧠</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>English</th><th>العربية</th><th>Play</th></tr></thead>
+<tr><td class="en">Brain</td><td class="ar">دماغ</td><td><button onclick="speak('Brain')">🔊</button></td></tr>
+<tr><td class="en">Blood</td><td class="ar">دم</td><td><button onclick="speak('Blood')">🔊</button></td></tr>
+<tr><td class="en">Bone</td><td class="ar">عظم</td><td><button onclick="speak('Bone')">🔊</button></td></tr>
+<tr><td class="en">Skin</td><td class="ar">جلد</td><td><button onclick="speak('Skin')">🔊</button></td></tr>
+<tr><td class="en">Stomach</td><td class="ar">معدة</td><td><button onclick="speak('Stomach')">🔊</button></td></tr>
+<tr><td class="en">Back</td><td class="ar">ظهر</td><td><button onclick="speak('Back')">🔊</button></td></tr>
+<tr><td class="en">Shoulder</td><td class="ar">كتف</td><td><button onclick="speak('Shoulder')">🔊</button></td></tr>
+<tr><td class="en">Finger</td><td class="ar">إصبع</td><td><button onclick="speak('Finger')">🔊</button></td></tr>
+<tr><td class="en">Toe</td><td class="ar">إصبع قدم</td><td><button onclick="speak('Toe')">🔊</button></td></tr>
+<tr><td class="en">Knee</td><td class="ar">ركبة</td><td><button onclick="speak('Knee')">🔊</button></td></tr>
+</table></div>
+</section>
+<section class="group">
+  <h2 class="group-title">Verbs (Advanced) 🚀</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>English</th><th>العربية</th><th>Play</th></tr></thead>
+<tr><td class="en">Agree</td><td class="ar">يوافق</td><td><button onclick="speak('Agree')">🔊</button></td></tr>
+<tr><td class="en">Disagree</td><td class="ar">يعارض</td><td><button onclick="speak('Disagree')">🔊</button></td></tr>
+<tr><td class="en">Decide</td><td class="ar">يقرر</td><td><button onclick="speak('Decide')">🔊</button></td></tr>
+<tr><td class="en">Choose</td><td class="ar">يختار</td><td><button onclick="speak('Choose')">🔊</button></td></tr>
+<tr><td class="en">Build</td><td class="ar">يبني</td><td><button onclick="speak('Build')">🔊</button></td></tr>
+<tr><td class="en">Destroy</td><td class="ar">يهدم</td><td><button onclick="speak('Destroy')">🔊</button></td></tr>
+<tr><td class="en">Create</td><td class="ar">يبتكر</td><td><button onclick="speak('Create')">🔊</button></td></tr>
+<tr><td class="en">Improve</td><td class="ar">يحسن</td><td><button onclick="speak('Improve')">🔊</button></td></tr>
+<tr><td class="en">Learn</td><td class="ar">يتعلم</td><td><button onclick="speak('Learn')">🔊</button></td></tr>
+<tr><td class="en">Teach</td><td class="ar">يُدرّس</td><td><button onclick="speak('Teach')">🔊</button></td></tr>
+</table></div>
+</section>
+<section class="group">
+  <h2 class="group-title">Daily Routine ⏳</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>English</th><th>العربية</th><th>Play</th></tr></thead>
+<tr><td class="en">Wake up</td><td class="ar">يستيقظ</td><td><button onclick="speak('Wake up')">🔊</button></td></tr>
+<tr><td class="en">Brush teeth</td><td class="ar">يغسل أسنانه</td><td><button onclick="speak('Brush teeth')">🔊</button></td></tr>
+<tr><td class="en">Wash face</td><td class="ar">يغسل وجهه</td><td><button onclick="speak('Wash face')">🔊</button></td></tr>
+<tr><td class="en">Get dressed</td><td class="ar">يلبس ملابسه</td><td><button onclick="speak('Get dressed')">🔊</button></td></tr>
+<tr><td class="en">Have breakfast</td><td class="ar">يتناول الفطور</td><td><button onclick="speak('Have breakfast')">🔊</button></td></tr>
+<tr><td class="en">Go to school</td><td class="ar">يذهب إلى المدرسة</td><td><button onclick="speak('Go to school')">🔊</button></td></tr>
+<tr><td class="en">Study</td><td class="ar">يذاكر</td><td><button onclick="speak('Study')">🔊</button></td></tr>
+<tr><td class="en">Do homework</td><td class="ar">يحل الواجب</td><td><button onclick="speak('Do homework')">🔊</button></td></tr>
+<tr><td class="en">Have dinner</td><td class="ar">يتناول العشاء</td><td><button onclick="speak('Have dinner')">🔊</button></td></tr>
+<tr><td class="en">Go to bed</td><td class="ar">يذهب للنوم</td><td><button onclick="speak('Go to bed')">🔊</button></td></tr>
+</table></div>
+</section>
+
+
+<style>
+#quizBar{margin:1rem 0;display:flex;gap:.5rem}
+#quizBar button{background:#ffd54f;border:0;border-radius:.5rem;padding:.6rem 1rem;cursor:pointer}
+#quizModal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:9999}
+#quizCard{background:#fff;max-width:600px;width:100%;border-radius:10px;box-shadow:0 4px 20px rgba(0,0,0,.3);padding:1rem}
+#quizHead{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem}
+#quizHead h3{margin:0}
+#quizBody{margin-bottom:1rem;font-size:1.1rem}
+#ansInput{width:100%;font-size:1.1rem;padding:.5rem;border:2px solid #ccc;border-radius:.5rem}
+#quizFoot{display:flex;justify-content:space-between;align-items:center}
+#quizFoot button{background:#111;color:#fff;border:0;border-radius:.5rem;padding:.5rem 1rem;cursor:pointer}
+#closeBtn{background:#ffd54f;color:#000}
+.speakBtn{margin-left:.5rem;background:#e3f2fd;border:0;border-radius:.5rem;padding:.3rem .6rem;cursor:pointer}
+</style>
+<!-- أزرار الاختبار -->
+<div id="quizBar" style="margin:1rem 0; display:flex; flex-wrap:wrap; gap:.5rem; justify-content:center;">
+
+
+  <!-- زر اختبار اليوم -->
+  
+</div>
+
+
+<div id="quizModal">
+  <div id="quizCard">
+    <div id="quizHead">
+      <h3>Quiz</h3>
+      <button id="closeBtn" onclick="closeQuiz()">✖</button>
+    </div>
+    <div id="quizBody"></div>
+    <div id="quizFoot">
+      <span id="progress"></span>
+      <button id="nextBtn" onclick="nextQ()">التالي ➜</button>
+    </div>
+  </div>
+</div>
+
+<style>
+#quizBar{margin:1rem 0;display:flex;gap:.5rem}
+#quizBar button{background:#ffd54f;border:0;border-radius:.5rem;padding:.6rem 1rem;cursor:pointer}
+#quizModal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:9999}
+#quizCard{background:#fff;max-width:600px;width:100%;border-radius:10px;box-shadow:0 4px 20px rgba(0,0,0,.3);padding:1rem}
+#quizHead{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem}
+#quizHead h3{margin:0}
+#quizBody{margin-bottom:1rem;font-size:1.1rem}
+#ansInput{width:100%;font-size:1.1rem;padding:.5rem;border:2px solid #ccc;border-radius:.5rem}
+#quizFoot{display:flex;justify-content:space-between;align-items:center}
+#quizFoot button{background:#111;color:#fff;border:0;border-radius:.5rem;padding:.5rem 1rem;cursor:pointer}
+#closeBtn{background:#ffd54f;color:#000}
+.speakBtn{margin-left:.5rem;background:#e3f2fd;border:0;border-radius:.5rem;padding:.3rem .6rem;cursor:pointer}
+</style>
+
+
+<div id="quizModal">
+  <div id="quizCard">
+    <div id="quizHead">
+      <h3>Quiz</h3>
+      <button id="closeBtn" onclick="closeQuiz()">✖</button>
+    </div>
+    <div id="quizBody"></div>
+    <div id="quizFoot">
+      <span id="progress"></span>
+      <button id="nextBtn" onclick="nextQ()">التالي ➜</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ====== أدوات صغيرة ======
+const $=s=>document.querySelector(s);
+const $$=s=>Array.from(document.querySelectorAll(s));
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+// ====== الصوت ======
+function speak(text){
+  if(!('speechSynthesis' in window)){ alert("متصفحك ما يدعم الصوت"); return; }
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang="en-US"; u.rate=0.9;
+  speechSynthesis.speak(u);
+}
+
+// ====== نجمع الكلمات من الجداول ======
+function collectWords(){
+  const arr=[];
+  $$("table tbody tr").forEach(tr=>{
+    const en=(tr.querySelector('.en')||tr.cells[0])?.textContent.trim();
+    const ar=(tr.querySelector('.ar')||tr.cells[1])?.textContent.trim();
+    if(en&&ar) arr.push({en,ar});
+  });
+  return arr;
+}
+
+// ====== حالة الاختبار ======
+let QUIZ={mode:'EN2AR',set:[],idx:0,score:0,answer:''};
+
+// ====== بدء الاختبار ======
+function startQuiz(mode){
+ const words = sosoGetQuizPool(collectWords)
+  if(words.length<20){alert("مافي كلمات كفاية!");return;}
+  QUIZ.mode=mode;QUIZ.idx=0;QUIZ.score=0;
+  QUIZ.set=shuffle(words).slice(0,20);
+  $("#quizModal").style.display="flex";
+  $("#nextBtn").style.display="inline-block";
+  renderQ();
+}
+function closeQuiz(){ $("#quizModal").style.display="none"; }
+
+// ====== عرض سؤال ======
+function renderQ(){
+  const q=QUIZ.set[QUIZ.idx];
+  if(!q){ finishQuiz(); return; }
+
+  let stem="", ans="";
+  if(QUIZ.mode==='EN2AR'){ stem=`اكتبي بالعربي: <b>${q.en}</b>`; ans=q.ar; }
+  else { stem=`اكتبي بالإنجليزي: <b>${q.ar}</b>`; ans=q.en; }
+  QUIZ.answer=ans;
+
+  $("#quizBody").innerHTML=`
+    <p>${stem} 
+      ${(QUIZ.mode==='EN2AR')?`<button class="speakBtn" onclick="speak('${q.en}')">🔊</button>`:""}
+    </p>
+    <input id="ansInput" placeholder="اكتبي الإجابة هنا">
+  `;
+  $("#progress").textContent=`${QUIZ.idx+1}/20 | الدرجة: ${QUIZ.score}`;
+  $("#ansInput").focus();
+}
+
+// ====== التالي ======
+function nextQ(){
+  const val=$("#ansInput").value.trim();
+  if(val.toLowerCase()===QUIZ.answer.toLowerCase()) QUIZ.score++;
+  if(QUIZ.idx<19){ QUIZ.idx++; renderQ(); }
+  else finishQuiz();
+}
+
+// ====== النهاية ======
+function finishQuiz(){
+  const s = QUIZ.score;          // عدد الصحيحة
+  const t = 20;                   // عدد الأسئلة
+  const p = Math.round((s/t)*100);// النسبة %
+
+  // المديح حسب الدرجة
+  let msg = "";
+  if (s >= 18)      msg = "ممتاز جدًا 👑🔥";
+  else if (s >= 15) msg = "حلو وتتطوّرين إن شاء الله 👏";
+  else if (s >= 10) msg = "لا بأس، استمري وبترتفع درجتك 👌";
+  else              msg = "لا تخافي 🤍 مع التكرار بتصيرين أقوى كثير";
+
+  // احفظ النتيجة في السجل (LocalStorage)
+  const record = { date: Date.now(), mode: QUIZ.mode, total: t, score: s, percent: p };
+  if (typeof sosoAddResult === 'function') {
+    sosoAddResult(record);
+  }
+
+  // اعرض النتيجة في المودال
+  const body = document.getElementById('quizBody');
+  body.innerHTML = `
+    <h3>النتيجة 🎉</h3>
+    <p>درجتك: <b>${s}</b> من ${t} (${p}%)</p>
+    <p>${msg}</p>
+    <div style="margin-top:.8rem;display:flex;gap:.5rem;flex-wrap:wrap">
+      <button onclick="startQuiz(QUIZ.mode)" style="background:#111;color:#fff;border:0;border-radius:.5rem;padding:.5rem 1rem;cursor:pointer">🔁 إعادة نفس الاختبار</button>
+      <button onclick="document.getElementById('quizModal').style.display='none'" style="background:#ffd54f;border:0;border-radius:.5rem;padding:.5rem 1rem;cursor:pointer;color:#000">إغلاق</button>
+    </div>
+  `;
+
+  // حدّث الترويسة وأزرار التنقّل
+  const prog = document.getElementById('progress');
+  if (prog) prog.textContent = "انتهى";
+  const nextBtn = document.getElementById('nextBtn');
+  if (nextBtn) nextBtn.style.display = 'none';
+
+  // حدّث لوحة الإحصائيات (الشريط + السجل) إذا موجودة
+  if (typeof sosoRenderStats === 'function') {
+    sosoRenderStats();
+  }
+}
+</script>
+
+
+
+
+
+<!-- ==== Saved Words: checkbox per row + storage + filter for quiz ==== -->
+<style>
+/* عمود "حفظتها؟" */
+
+</style>
+
+<script>
+// ===== مفاتيح التخزين =====
+const SOSO_STORAGE_KEY = 'soso_saved_words_v1';
+
+// تحميل/حفظ الخريطة { id: {en, ar} }
+function sosoLoadSavedMap(){
+  try { return JSON.parse(localStorage.getItem(SOSO_STORAGE_KEY) || '{}'); }
+  catch(e){ return {}; }
+}
+function sosoSaveSavedMap(map){
+  localStorage.setItem(SOSO_STORAGE_KEY, JSON.stringify(map));
+}
+function sosoSavedList(){ return Object.values(sosoLoadSavedMap()); }
+
+// نص الخلايا بدون أزرار/أيقونات
+function sosoCleanText(td){
+  if(!td) return '';
+  const clone = td.cloneNode(true);
+  clone.querySelectorAll('button,svg,i,span[role="img"]').forEach(el=>el.remove());
+  return (clone.textContent||'').replace(/\s+/g,' ').trim();
+}
+
+// توليد معرّف ثابت للكلمة (يتجنب التكرار)
+function sosoId(en, ar){
+  return (String(en||'').trim().toLowerCase() + '|' + String(ar||'').trim().toLowerCase());
+}
+
+// إضافة عمود "حفظتها؟" تلقائيًا لكل الجداول
+function sosoAddSavedColumn(){
+  const saved = sosoLoadSavedMap();
+
+  document.querySelectorAll('table').forEach(tbl=>{
+    // رأس الجدول
+    const thead = tbl.tHead || tbl.createTHead();
+    const topRow = thead.rows[0] || thead.insertRow(0);
+    const th = document.createElement('th');
+    th.className = 'saved-col';
+    th.textContent = 'حفظتها؟';
+    topRow.appendChild(th);
+
+    // صفوف الجسم
+    tbl.querySelectorAll('tbody tr').forEach(tr=>{
+      // حاول التقاط en/ar من .en/.ar أو أول عمودين
+      const en = sosoCleanText(tr.querySelector('.en') || tr.cells[0]);
+      const ar = sosoCleanText(tr.querySelector('.ar') || tr.cells[1]);
+      const id = sosoId(en, ar);
+
+      const td = document.createElement('td');
+      td.className = 'saved-col';
+      const cb = document.createElement('input');
+      cb.type = 'checkbox';
+      cb.checked = !!saved[id];
+      cb.title = 'علّميها إذا حفظتيها';
+      cb.addEventListener('change', ()=>{
+        const map = sosoLoadSavedMap();
+        if (cb.checked) map[id] = {en, ar}; else delete map[id];
+        sosoSaveSavedMap(map);
+        sosoUpdateSavedBadge();
+      });
+      td.appendChild(cb);
+      tr.appendChild(td);
+    });
+  });
+}
+
+// شارة العدّاد
+function sosoUpdateSavedBadge(){
+  const el = document.getElementById('savedCount');
+  if (el) el.textContent = `المحفوظة: ${sosoSavedList().length}`;
+}
+
+// مصدر كلمات الاختبار: المحفوظ فقط، أو الكل لو ما في محفوظ
+function sosoGetQuizPool(collectWordsFn){
+  const picked = sosoSavedList();
+  if (picked.length >= 1) return picked; // استخدم المحفوظ
+  // fallback: كل الكلمات من دالتك الحالية
+  return typeof collectWordsFn === 'function' ? collectWordsFn() : [];
+}
+
+// تفعيل تلقائي عند تحميل الصفحة
+document.addEventListener('DOMContentLoaded', ()=>{
+  sosoAddSavedColumn();
+  sosoUpdateSavedBadge();
+
+  // لو عندك شريط أزرار، أضف عداد المحفوظ جنبه (اختياري)
+  const quizBar = document.getElementById('quizBar') || document.getElementById('sosoQBar') || document.getElementById('sq-bar');
+  if (quizBar && !document.getElementById('savedCount')) {
+    const badge = document.createElement('span');
+    badge.id = 'savedCount';
+    badge.textContent = `المحفوظة: ${sosoSavedList().length}`;
+    quizBar.appendChild(badge);
+  }
+});
+
+
+
+// ===== تخزين النتائج في localStorage =====
+const SOSO_RESULTS_KEY = 'soso_quiz_results_v1';
+
+function sosoLoadResults(){
+  try { return JSON.parse(localStorage.getItem(SOSO_RESULTS_KEY) || '[]'); }
+  catch(e){ return []; }
+}
+function sosoSaveResults(list){
+  localStorage.setItem(SOSO_RESULTS_KEY, JSON.stringify(list));
+}
+function sosoAddResult(result){
+  const list = sosoLoadResults();
+  list.push(result);
+  sosoSaveResults(list);
+  return list;
+}
+
+// ===== عرض شريط التقدم + السجل =====
+function sosoRenderStats(){
+  const bar = document.getElementById('sosoProgressBar');
+  const lastEl = document.getElementById('sosoLast');
+  const bestEl = document.getElementById('sosoBest');
+  const attEl  = document.getElementById('sosoAttempts');
+  const tbody  = document.getElementById('sosoHistoryBody');
+  if(!bar || !lastEl || !bestEl || !attEl || !tbody) return;
+
+  const list = sosoLoadResults();
+  attEl.textContent = `محاولات: ${list.length}`;
+
+  let lastPct = '—', bestPct = '—';
+  if(list.length){
+    const last = list[list.length-1];
+    lastPct = `${last.percent}%`;
+    bestPct = `${Math.max(...list.map(x=>x.percent))}%`;
+    bar.style.width = `${last.percent}%`;
+
+    lastEl.textContent = `آخر نتيجة: ${last.score}/${last.total} (${lastPct})`;
+    bestEl.textContent = `أفضل نتيجة: ${bestPct}`;
+  } else {
+    bar.style.width = '0%';
+    lastEl.textContent = `آخر نتيجة: —`;
+    bestEl.textContent = `أفضل نتيجة: —`;
+  }
+
+  // آخر 10 محاولات
+  tbody.innerHTML = '';
+  const show = list.slice(-10).reverse();
+  show.forEach(r=>{
+    const tr = document.createElement('tr');
+    const date = new Date(r.date).toLocaleString();
+    tr.innerHTML = `<td>${date}</td><td>${r.mode}</td><td>${r.score}/${r.total}</td><td>${r.percent}%</td>`;
+    tbody.appendChild(tr);
+  });
+}
+
+// نحدّث اللوحة عند فتح الصفحة
+document.addEventListener('DOMContentLoaded', sosoRenderStats);
+</script>
+
+
+
+<style>
+/* لوحة الإحصائيات */
+#sosoStats{margin:1rem 0;padding:1rem;border:1px solid #eee;border-radius:.75rem;background:#fafafa}
+#sosoStats {margin:.2rem 0 1rem}
+.soso-progress{height:14px;background:#eee;border-radius:999px;overflow:hidden}
+.soso-progress > div{height:100%;width:0;background:#4caf50;transition:width .5s}
+#sosoStats .meta{margin:.5rem 0 1rem;color:#444;font-size:.95rem}
+#sosoHistory{width:100%;border-collapse:collapse}
+#sosoHistory th,#sosoHistory td{padding:.5rem;border-bottom:1px solid #eee;font-size:.95rem;text-align:start}
+#sosoHistory th{background:#f3f3f3}
+.badgeTiny{background:#111;color:#fff;border-radius:999px;padding:.15rem .5rem;font-size:.8rem}
+</style>
+
+<script>
+window.addEventListener('DOMContentLoaded', ()=>{
+  const st = document.getElementById('sosoStats');
+  if(st) setTimeout(()=> st.classList.add('soso-show'), 120);
+});
+</script>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", ()=>{
+  document.querySelectorAll("table").forEach(tbl=>{
+    tbl.classList.add("autoStyled");
+  });
+});
+
+</script>
+
+<script>
+// جمع الكلمات المحفوظة (المعلَّمة ✅)
+function sosoSavedList(){
+  const out=[];
+  document.querySelectorAll('tbody tr').forEach(tr=>{
+    const chk = tr.querySelector('input[type="checkbox"]:checked');
+    if(!chk) return;
+    const en = (tr.querySelector('.en')||tr.children[0])?.textContent?.trim();
+    const ar = (tr.querySelector('.ar')||tr.children[1])?.textContent?.trim();
+    if(en && ar) out.push({en, ar});
+  });
+  return out;
+}
+
+// فتح مودال وعرض القائمة
+function showSaved(mode){
+  const saved = sosoSavedList();
+  if(saved.length===0){ alert('ما فيه كلمات محفوظة ✅'); return; }
+
+  const list = document.getElementById('savedList');
+  list.innerHTML = '';
+  saved.forEach(w=>{
+    const li = document.createElement('li');
+    li.innerHTML = (mode==='EN2AR')
+      ? `<b>${w.en}</b> ➝ ${w.ar}`
+      : `<b>${w.ar}</b> ➝ ${w.en}`;
+    list.appendChild(li);
+  });
+
+  document.getElementById('savedModal').style.display = 'flex';
+}
+
+// ربط الزرين تلقائيًا بالنص (بدون تعديل الـHTML)
+function wireShowSavedButtons(){
+  const btns = Array.from(document.querySelectorAll('button'))
+    .filter(b => /المحفوظ/.test(b.textContent));
+  btns.forEach(b=>{
+    const t = b.textContent.replace(/\s+/g,'');
+    const mode = (t.includes('EN→AR') || t.includes('EN-AR') || t.includes('EN→AR')) ? 'EN2AR' : 'AR2EN';
+    b.addEventListener('click', e=>{
+      // نخلي هذا الزر يعرض القائمة فقط
+      e.stopPropagation();
+      showSaved(mode);
+    }, {capture:true});
+  });
+}
+
+// إغلاق المودال
+document.addEventListener('DOMContentLoaded', ()=>{
+  wireShowSavedButtons();
+  const modal = document.getElementById('savedModal');
+  const closeBtn = document.getElementById('closeSaved');
+  if(closeBtn) closeBtn.onclick = ()=> modal.style.display='none';
+  if(modal) modal.addEventListener('click', (e)=>{
+    if(e.target === modal) modal.style.display='none';
+  });
+});
+</script>
+
+<script>
+// ================== الإعداد ==================
+const SOSO_KEY = 'soso.v1.state';
+
+// مفتاح فريد لكل كلمة من الصف
+function rowKey(tr){
+  const en = (tr.querySelector('.en')||tr.children[0])?.textContent?.trim()||'';
+  const ar = (tr.querySelector('.ar')||tr.children[1])?.textContent?.trim()||'';
+  return en+'||'+ar;
+}
+
+// قراءة الحالة الحالية من الصفحة (الكلمات المحفوظة + إحصائيات)
+function collectState(){
+  const saved = {};
+  document.querySelectorAll('tbody tr').forEach(tr=>{
+    const chk = tr.querySelector('input[type="checkbox"]');
+    if(!chk) return;
+    if(chk.checked) saved[rowKey(tr)] = true;
+  });
+
+  // إحصائيات خفيفة
+  const stats = window.SOSO_STATS || { attempts:0, best:0, lastScore:0, lastDate:null, streak:0 };
+  return { saved, stats };
+}
+
+// تطبيق الحالة على الواجهة (إعادة تفعيل ✅)
+function applyState(state){
+  if(!state) return;
+  // عودة المحفوظ
+  document.querySelectorAll('tbody tr').forEach(tr=>{
+    const chk = tr.querySelector('input[type="checkbox"]');
+    if(!chk) return;
+    chk.checked = !!state.saved[rowKey(tr)];
+  });
+  // تحديث عدّاد المحفوظ (لو عندك)
+  updateSavedButtons?.();
+}
+
+// حفظ محلي
+function saveState(){
+  try{
+    const data = collectState();
+    localStorage.setItem(SOSO_KEY, JSON.stringify(data));
+  }catch(e){ console.warn('saveState failed', e); }
+}
+
+// تحميل محلي
+function loadState(){
+  try{
+    const s = localStorage.getItem(SOSO_KEY);
+    return s ? JSON.parse(s) : null;
+  }catch(e){ return null; }
+}
+
+// تسجيل نتيجة الاختبار + ستريك بسيط
+function recordQuiz(score, total){
+  const today = new Date().toISOString().slice(0,10);
+  const st = loadState() || {saved:{}, stats:{attempts:0,best:0,lastScore:0,lastDate:null,streak:0}};
+  st.stats.attempts++;
+  st.stats.lastScore = score;
+  st.stats.best = Math.max(st.stats.best||0, score);
+  if(st.stats.lastDate === today) {
+    // نفس اليوم
+  } else {
+    st.stats.streak = (st.stats.lastDate && (new Date(st.stats.lastDate) >= new Date(Date.now()-86400000))) 
+                        ? (st.stats.streak||0)+1 : st.stats.streak||0;
+    st.stats.lastDate = today;
+  }
+  localStorage.setItem(SOSO_KEY, JSON.stringify(st));
+}
+
+// ================== هوكس تلقائية ==================
+document.addEventListener('DOMContentLoaded', ()=>{
+  // حمّل الحالة وطبّقها
+  applyState(loadState());
+
+  // إحفظ عند أي تغيير على ✅
+  document.addEventListener('change', e=>{
+    if(e.target.matches('tbody input[type="checkbox"]')) saveState();
+  });
+
+  // احفظ قبل الإغلاق
+  window.addEventListener('beforeunload', saveState);
+
+  // لو عندك دالة finishQuiz موجودة – نربط تسجيل النتيجة تلقائيًا
+  if(typeof window.finishQuiz === 'function' && window.QUIZ){
+    const _finish = window.finishQuiz;
+    window.finishQuiz = function(){
+      try{ recordQuiz(QUIZ.score||0, 20); }catch(_){}
+      try{ saveState(); }catch(_){}
+      return _finish.apply(this, arguments);
+    };
+  }
+
+  // أزرار النسخ الاحتياطي/الاسترجاع تُنشأ تلقائياً (بدون تعديل HTML)
+  addBackupToolbar();
+});
+
+// ================== نسخ احتياطي / استرجاع ==================
+function addBackupToolbar(){
+  // اختاري مكان مناسب (التوب بار لو موجود)
+  const host = document.getElementById('topbar') || document.body;
+  const wrap = document.createElement('div');
+  wrap.style.cssText = `
+    display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;
+    margin:8px 0 6px; justify-content:flex-start;
+  `;
+
+  const btnSave = document.createElement('button');
+  btnSave.textContent = '💾 حفظ نسخة';
+  btnSave.onclick = ()=> {
+    const blob = new Blob([JSON.stringify(collectState(),null,2)],{type:'application/json'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'soso-progress.json';
+    a.click();
+    URL.revokeObjectURL(a.href);
+  };
+
+  const btnLoad = document.createElement('button');
+  btnLoad.textContent = '⤴️ استرجاع';
+  const file = document.createElement('input');
+  file.type = 'file'; file.accept = 'application/json'; file.style.display='none';
+  btnLoad.onclick = ()=> file.click();
+  file.onchange = e=>{
+    const f = e.target.files[0]; if(!f) return;
+    const reader = new FileReader();
+    reader.onload = ()=> {
+      try{
+        const data = JSON.parse(reader.result);
+        localStorage.setItem(SOSO_KEY, JSON.stringify(data));
+        applyState(data);
+        alert('تم الاسترجاع بنجاح ✨');
+      }catch(err){ alert('ملف غير صالح'); }
+    };
+    reader.readAsText(f);
+  };
+
+  const btnClear = document.createElement('button');
+  btnClear.textContent = '🗑️ مسح المحفوظ';
+  btnClear.onclick = ()=>{
+    if(confirm('متأكدة تبين تمسحين كل المحفوظات والإحصائيات؟')){
+      localStorage.removeItem(SOSO_KEY);
+      document.querySelectorAll('tbody input[type="checkbox"]').forEach(c=> c.checked=false);
+      updateSavedButtons?.();
+      alert('تم المسح.');
+    }
+  };
+
+  wrap.append(btnSave, btnLoad, btnClear, file);
+  host.appendChild(wrap);
+}
+</script>
+
+<script>
+// ================== الإعداد ==================
+const SOSO_KEY = 'soso.v1.state';
+
+// مفتاح فريد لكل كلمة من الصف
+function rowKey(tr){
+  const en = (tr.querySelector('.en')||tr.children[0])?.textContent?.trim()||'';
+  const ar = (tr.querySelector('.ar')||tr.children[1])?.textContent?.trim()||'';
+  return en+'||'+ar;
+}
+
+// قراءة الحالة الحالية من الصفحة (الكلمات المحفوظة + إحصائيات)
+function collectState(){
+  const saved = {};
+  document.querySelectorAll('tbody tr').forEach(tr=>{
+    const chk = tr.querySelector('input[type="checkbox"]');
+    if(!chk) return;
+    if(chk.checked) saved[rowKey(tr)] = true;
+  });
+
+  // إحصائيات خفيفة
+  const stats = window.SOSO_STATS || { attempts:0, best:0, lastScore:0, lastDate:null, streak:0 };
+  return { saved, stats };
+}
+
+// تطبيق الحالة على الواجهة (إعادة تفعيل ✅)
+function applyState(state){
+  if(!state) return;
+  // عودة المحفوظ
+  document.querySelectorAll('tbody tr').forEach(tr=>{
+    const chk = tr.querySelector('input[type="checkbox"]');
+    if(!chk) return;
+    chk.checked = !!state.saved[rowKey(tr)];
+  });
+  // تحديث عدّاد المحفوظ (لو عندك)
+  updateSavedButtons?.();
+}
+
+// حفظ محلي
+function saveState(){
+  try{
+    const data = collectState();
+    localStorage.setItem(SOSO_KEY, JSON.stringify(data));
+  }catch(e){ console.warn('saveState failed', e); }
+}
+
+// تحميل محلي
+function loadState(){
+  try{
+    const s = localStorage.getItem(SOSO_KEY);
+    return s ? JSON.parse(s) : null;
+  }catch(e){ return null; }
+}
+
+// تسجيل نتيجة الاختبار + ستريك بسيط
+function recordQuiz(score, total){
+  const today = new Date().toISOString().slice(0,10);
+  const st = loadState() || {saved:{}, stats:{attempts:0,best:0,lastScore:0,lastDate:null,streak:0}};
+  st.stats.attempts++;
+  st.stats.lastScore = score;
+  st.stats.best = Math.max(st.stats.best||0, score);
+  if(st.stats.lastDate === today) {
+    // نفس اليوم
+  } else {
+    st.stats.streak = (st.stats.lastDate && (new Date(st.stats.lastDate) >= new Date(Date.now()-86400000))) 
+                        ? (st.stats.streak||0)+1 : st.stats.streak||0;
+    st.stats.lastDate = today;
+  }
+  localStorage.setItem(SOSO_KEY, JSON.stringify(st));
+}
+
+// ================== هوكس تلقائية ==================
+document.addEventListener('DOMContentLoaded', ()=>{
+  // حمّل الحالة وطبّقها
+  applyState(loadState());
+
+  // إحفظ عند أي تغيير على ✅
+  document.addEventListener('change', e=>{
+    if(e.target.matches('tbody input[type="checkbox"]')) saveState();
+  });
+
+  // احفظ قبل الإغلاق
+  window.addEventListener('beforeunload', saveState);
+
+  // لو عندك دالة finishQuiz موجودة – نربط تسجيل النتيجة تلقائيًا
+  if(typeof window.finishQuiz === 'function' && window.QUIZ){
+    const _finish = window.finishQuiz;
+    window.finishQuiz = function(){
+      try{ recordQuiz(QUIZ.score||0, 20); }catch(_){}
+      try{ saveState(); }catch(_){}
+      return _finish.apply(this, arguments);
+    };
+  }
+
+  // أزرار النسخ الاحتياطي/الاسترجاع تُنشأ تلقائياً (بدون تعديل HTML)
+  addBackupToolbar();
+});
+
+// ================== نسخ احتياطي / استرجاع ==================
+function addBackupToolbar(){
+  // اختاري مكان مناسب (التوب بار لو موجود)
+  const host = document.getElementById('topbar') || document.body;
+  const wrap = document.createElement('div');
+  wrap.style.cssText = `
+    display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;
+    margin:8px 0 6px; justify-content:flex-start;
+  `;
+
+  const btnSave = document.createElement('button');
+  btnSave.textContent = '💾 حفظ نسخة';
+  btnSave.onclick = ()=> {
+    const blob = new Blob([JSON.stringify(collectState(),null,2)],{type:'application/json'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'soso-progress.json';
+    a.click();
+    URL.revokeObjectURL(a.href);
+  };
+
+  const btnLoad = document.createElement('button');
+  btnLoad.textContent = '⤴️ استرجاع';
+  const file = document.createElement('input');
+  file.type = 'file'; file.accept = 'application/json'; file.style.display='none';
+  btnLoad.onclick = ()=> file.click();
+  file.onchange = e=>{
+    const f = e.target.files[0]; if(!f) return;
+    const reader = new FileReader();
+    reader.onload = ()=> {
+      try{
+        const data = JSON.parse(reader.result);
+        localStorage.setItem(SOSO_KEY, JSON.stringify(data));
+        applyState(data);
+        alert('تم الاسترجاع بنجاح ✨');
+      }catch(err){ alert('ملف غير صالح'); }
+    };
+    reader.readAsText(f);
+  };
+
+  const btnClear = document.createElement('button');
+  btnClear.textContent = '🗑️ مسح المحفوظ';
+  btnClear.onclick = ()=>{
+    if(confirm('متأكدة تبين تمسحين كل المحفوظات والإحصائيات؟')){
+      localStorage.removeItem(SOSO_KEY);
+      document.querySelectorAll('tbody input[type="checkbox"]').forEach(c=> c.checked=false);
+      updateSavedButtons?.();
+      alert('تم المسح.');
+    }
+  };
+
+  wrap.append(btnSave, btnLoad, btnClear, file);
+  host.appendChild(wrap);
+}
+</script>
+
+<script>
+/* ===== إعدادات أساسية ===== */
+const SOSO_KEY = 'soso.v1.state';
+function topHost(){ return document.getElementById('topbar') || document.querySelector('header') || document.body; }
+function load(){ try{ return JSON.parse(localStorage.getItem(SOSO_KEY)) || {}; }catch{ return {}; } }
+function save(st){ localStorage.setItem(SOSO_KEY, JSON.stringify(st)); }
+
+/* نجيب (en, ar) من الصف بشكل مرن جداً */
+function extractPair(tr){
+  // لو فيه كلاسات جاهزة
+  const enC = tr.querySelector('.en'), arC = tr.querySelector('.ar');
+  if(enC && arC) return {en: enC.textContent.trim(), ar: arC.textContent.trim()};
+
+  // وإلا نستخرج من آخر عمودين نصيين (ونتجاهل عمود التشغيل والـ checkbox)
+  const tds = [...tr.querySelectorAll('td')].filter(td=>{
+    // استبعد الخلايا اللي فيها زر/أيقونة/تشِك بوكس فقط
+    return td.textContent.trim().length > 0;
+  });
+  if(tds.length >= 2){
+    const en = tds[tds.length-1].textContent.trim();
+    const ar = tds[tds.length-2].textContent.trim();
+    return {en, ar};
+  }
+  return {en:'', ar:''};
+}
+function keyOf(tr){ const p = extractPair(tr); return `${p.en}||${p.ar}`; }
+
+/* مزامنة الـ✅ من الصفحة إلى التخزين */
+function syncFromDOM(){
+  const st = load(); st.saved = st.saved || {};
+  document.querySelectorAll('tbody tr').forEach(tr=>{
+    const cb = tr.querySelector('input[type="checkbox"]');
+    if(!cb) return;
+    const k = keyOf(tr);
+    if(!k.includes('||')) return;
+    if(cb.checked){
+      st.saved[k] = st.saved[k] && typeof st.saved[k]==='object' ? st.saved[k] : {ok:true};
+      st.saved[k].ok = true;
+    }else{
+      if(st.saved[k]) st.saved[k].ok = false;
+    }
+  });
+  save(st);
+  renderCounter();
+}
+
+/* حساب العدد من التخزين (يدعم الشكلين: true أو {ok:true}) */
+function savedCount(){
+  const st = load(); const s = st.saved || {}; let n = 0;
+  for(const v of Object.values(s)){ if(v===true || (v && v.ok)) n++; }
+  return n;
+}
+
+/* بناء/تحديث العدّاد */
+function renderCounter(){
+  let box = document.getElementById('savedCounterBox');
+  if(!box){
+    box = document.createElement('div');
+    box.id = 'savedCounterBox';
+    box.innerHTML = `✅ <span class="num">0</span> كلمة محفوظة`;
+    topHost().appendChild(box);
+  }
+  box.querySelector('.num').textContent = savedCount();
+}
+
+/* ربط الأحداث */
+document.addEventListener('DOMContentLoaded', ()=>{
+  // أول مزامنة + إظهار العدد
+  syncFromDOM();
+
+  // أي تغيير على أي تشِك بوكس يحدّث التخزين والعداد
+  document.addEventListener('change', e=>{
+    if(e.target.matches('input[type="checkbox"]')) syncFromDOM();
+  });
+
+  // لو تغيّر التخزين من تبويب آخر
+  window.addEventListener('storage', e=>{
+    if(e.key === SOSO_KEY) renderCounter();
+  });
+});
+</script>
+
+<script>
+function updateSavedCounter(){
+  // نعدّ كل ✅ في الصفحة (أسهل وأضمن)
+  const count = document.querySelectorAll('input[type="checkbox"]:checked').length;
+  const span = document.getElementById('savedCounter');
+  if(span) span.textContent = count;
+}
+
+// أول تحميل
+document.addEventListener('DOMContentLoaded', updateSavedCounter);
+
+// كل ما تغيّرت ✅
+document.addEventListener('change', (e)=>{
+  if(e.target.matches('input[type="checkbox"]')) updateSavedCounter();
+});
+
+// لو عندك استرجاع من localStorage يعلّم الصح تلقائيًا، نحدّث بعده
+window.addEventListener('storage', updateSavedCounter);
+</script>
+<script>
+document.getElementById("welcomeGo").addEventListener("click", ()=>{
+  const name = (document.getElementById("welcomeName").value || "").trim();
+  if(!name){ alert("اكتبي اسمك أول 🤓"); return; }
+
+  // خزني الاسم
+  localStorage.setItem("soso:currentUser", name);
+
+  // بدّلي المستخدم فعليًا في نظام الحفظ
+  if (window.SOSO_SAVE && typeof SOSO_SAVE.switchUser === "function") {
+    SOSO_SAVE.switchUser(name);
+  }
+
+  // اخفي شاشة الترحيب
+  document.getElementById("welcomeOverlay").style.display = "none";
+
+  // فقط للتأكد: اطبعي في الكونسول
+  console.log("✅ سجل دخول:", name, "الآن المستخدم الحالي:", SOSO_SAVE.getUser());
+});
+</script>
+<script>
+(function(){
+  // شغل بعد تحميل الصفحة
+  function ready(fn){ 
+    if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', fn);
+    else fn();
+  }
+
+  ready(function(){
+    const overlay = document.getElementById('welcomeOverlay');
+    const input   = document.getElementById('welcomeName');
+    const goBtn   = document.getElementById('welcomeGo');
+
+    function showOverlay(){
+      if(!overlay) return;
+      overlay.style.display = 'flex';
+      overlay.classList.remove('welcome-hide');
+      setTimeout(()=> input && input.focus(), 50);
+    }
+    function hideOverlay(){
+      if(!overlay) return;
+      overlay.style.display = 'none';
+      overlay.classList.add('welcome-hide');
+    }
+
+    // انتظر حتى يجهز SOSO_SAVE (لو كان محطوط بعد هذا السكربت)
+    function ensureSOSO(cb, tries=0){
+      if(window.SOSO_SAVE && typeof SOSO_SAVE.switchUser === 'function'){ cb(); return; }
+      if(tries > 100){ cb(); return; } // بعد ~5 ثواني نكمل بخطة بديلة
+      setTimeout(()=> ensureSOSO(cb, tries+1), 50);
+    }
+
+    function doLogin(){
+      const name = (input?.value || '').trim();
+      if(!name){ input?.focus(); return; }
+
+      ensureSOSO(()=>{
+        if(window.SOSO_SAVE && typeof SOSO_SAVE.switchUser === 'function'){
+          SOSO_SAVE.switchUser(name);   // ✅ يغير المستخدم ويربط كل شيء
+        } else {
+          // بديل: أقل شيء خزّني الاسم لو SOSO_SAVE مو جاهز
+          localStorage.setItem('soso:currentUser', name);
+        }
+        hideOverlay();
+      });
+    }
+
+    // ربط الزر و زر Enter
+    goBtn && goBtn.addEventListener('click', doLogin);
+    input && input.addEventListener('keydown', e=>{ if(e.key === 'Enter') doLogin(); });
+
+    // افتح شاشة الترحيب أول مرة إذا ما فيه مستخدم محفوظ
+    const currentUser = (window.SOSO_SAVE?.getUser && SOSO_SAVE.getUser())
+                        || localStorage.getItem('soso:currentUser') || '';
+    if(!currentUser) showOverlay();
+  });
+})();
+</script>
+
+<script>
+/* ================================
+   Soso User-Scoped Save — FINAL
+   ================================ */
+(function(){
+  "use strict";
+
+  /* مفاتيح التخزين */
+  const USER_KEY = 'soso:currentUser';
+  const SAVE_KEY = u => `soso:saved:${u||getUser()||'guest'}`;
+
+  /* أدوات مساعدة */
+  const norm = s => (s||'').toString().trim().toLowerCase().replace(/\s+/g,' ');
+  const getUser = () => localStorage.getItem(USER_KEY) || 'guest';
+  const setUser = (name) => localStorage.setItem(USER_KEY, (name||'guest'));
+
+  /* يوسم الجدول تلقائياً: saveChk للـcheckbox و en لخلية الإنجليزي */
+  function autoTagTable(){
+    document.querySelectorAll("table tbody tr input[type='checkbox']").forEach(cb=>{
+      cb.classList.add('saveChk');
+    });
+    document.querySelectorAll("table tbody tr").forEach(tr=>{
+      // إذا ما فيه خلية .en، نضيفها لآخر خلية ذات نص
+      if(!tr.querySelector('td.en')){
+        const tds = tr.querySelectorAll('td');
+        if(tds.length){
+          // نحاول آخر خلية فيها حروف لاتينية، وإلا آخر خلية عادي
+          let pick = null;
+          for(let i=tds.length-1;i>=0;i--){
+            const txt = (tds[i].textContent||'').trim();
+            if(/[A-Za-z]/.test(txt)){ pick = tds[i]; break; }
+          }
+          (pick || tds[tds.length-1]).classList.add('en');
+        }
+      }
+    });
+  }
+
+  /* تحميل/حفظ مجموعة المحفوظ للمستخدم الحالي فقط */
+  function loadSet(u){
+    try{ return new Set(JSON.parse(localStorage.getItem(SAVE_KEY(u))||'[]').map(norm)); }
+    catch{ return new Set(); }
+  }
+  function saveSet(set,u){ localStorage.setItem(SAVE_KEY(u), JSON.stringify([...set])); }
+
+  /* استخراج مفتاح الكلمة من الصف: حصرياً من خلية .en */
+  function rowKey(tr){
+    const enCell = tr.querySelector('td.en');
+    if(!enCell) return null;
+    return norm(enCell.textContent);
+  }
+
+  /* عداد “كلمة محفوظة” */
+  function updateSavedCounter(n){
+    const el = document.getElementById('savedCounter');
+    if(el) el.textContent = String(n);
+  }
+
+  /* قتل أي لسنرز قديمة على الـcheckbox + ربط واحد جديد */
+  function bindRow(tr, set, u){
+    const key = rowKey(tr);
+    if(!key) return;
+
+    const oldCb = tr.querySelector('input.saveChk[type="checkbox"]') 
+               || tr.querySelector('input[type="checkbox"]');
+    if(!oldCb) return;
+
+    const cb = oldCb.cloneNode(true);      // استبدال = قتل كل المستمعات القديمة
+    cb.checked = set.has(key);
+    oldCb.parentNode.replaceChild(cb, oldCb);
+
+    cb.addEventListener('change', ()=>{
+      const fresh = loadSet(u);
+      cb.checked ? fresh.add(key) : fresh.delete(key);
+      saveSet(fresh, u);
+      updateSavedCounter(fresh.size);
+    }, {capture:true});
+  }
+
+  /* ربط كل الصفوف */
+  function rebindAll(){
+    const u   = getUser();
+    const set = loadSet(u);
+    autoTagTable();
+    document.querySelectorAll('table tbody tr').forEach(tr=> bindRow(tr, set, u));
+    updateSavedCounter(loadSet(u).size);
+  }
+
+  /* انتظار ظهور الجداول فعلياً قبل الربط */
+  function whenTablesReady(cb){
+    let tries = 0;
+    (function tick(){
+      if (document.querySelector('table tbody tr') || tries++ > 200) cb();
+      else requestAnimationFrame(tick);
+    })();
+  }
+
+  /* مراقبة أي تغيّرات لاحقة (فلترة/تحميل ديناميكي) مع debounce خفيف */
+  let rebindTimer;
+  function observeTables(){
+    document.querySelectorAll('table tbody').forEach(tbody=>{
+      const obs = new MutationObserver(()=>{
+        clearTimeout(rebindTimer);
+        rebindTimer = setTimeout(()=> rebindAll(), 50);
+      });
+      obs.observe(tbody, {childList:true, subtree:true});
+    });
+  }
+
+  /* ربط شاشة الترحيب (إن وجدت) لتبديل المستخدم فعليًا */
+  function hookWelcome(){
+    const nameInput = document.getElementById('welcomeName');
+    const goBtn     = document.getElementById('welcomeGo');
+    if(goBtn){
+      const go = ()=>{
+        const name = (nameInput?.value || '').trim();
+        if(!name){ nameInput?.focus(); return; }
+        switchUser(name);                        // ← أهم سطر
+        const overlay = document.getElementById('welcomeOverlay');
+        if(overlay) overlay.style.display = 'none';
+      };
+      goBtn.addEventListener('click', go, {once:false});
+      nameInput?.addEventListener('keydown', e=>{ if(e.key==='Enter') go(); });
+    }
+  }
+
+  /* API عامة لاستخدامها عند الحاجة */
+  function switchUser(name){
+    setUser(name||'guest');
+    rebindAll();
+  }
+  window.SOSO_SAVE = {
+    getUser, setUser, switchUser,
+    getSavedArray: ()=> JSON.parse(localStorage.getItem(SAVE_KEY(getUser()))||'[]'),
+    clearForCurrentUser: ()=>{
+      localStorage.removeItem(SAVE_KEY(getUser()));
+      rebindAll();
+    },
+    rebind: rebindAll
+  };
+
+  /* الإقلاع */
+  function boot(){
+    if(!getUser()) setUser('guest');
+    hookWelcome();
+    whenTablesReady(()=>{ rebindAll(); observeTables(); });
+  }
+  document.readyState==='loading' ? document.addEventListener('DOMContentLoaded', boot) : boot();
+})();
+</script>
+
+
+</body>
